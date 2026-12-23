@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "target": "Ubuntu 24.04 x86_64",
+  "lock_sha256": "e6a17d4dbe70cb1bb938882f0e850e97a947e4c8484d30e8af9d2e879042c45b",
+  "documents": {
+    "NPM-NOTICES.txt": "bf311a1600e0ed727e7d5bc00e4e8f642e1e117d09fd708a24aecbf046faa77f",
+    "CC-BY-4.0.txt": "fd3a263fe19ed8faa9068b43abaebafc02c77897b0c6fc09abc04bb592e5f16e"
+  },
+  "scope": "Conservative frontend build and runtime notice corpus; unresolved artifact notice gaps remain in THIRD_PARTY_NOTICES.md."
+}

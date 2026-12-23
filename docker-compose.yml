@@ -1,0 +1,33 @@
+# A7 shared base: installation configuration comes from scripts/postgres/provision.py.
+# Never use an ambient .env or a clone-derived project name for provisioning.
+name: craftcore-${CRAFTCORE_INSTANCE:?installation instance is required}
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    labels: &ownership
+      io.craftcore.postgres.instance: ${CRAFTCORE_INSTANCE:?instance is required}
+      io.craftcore.postgres.profile: ${CRAFTCORE_PG_PROFILE:?profile is required}
+      io.craftcore.postgres.owner: ${CRAFTCORE_PG_OWNER:?ownership token is required}
+      io.craftcore.postgres.contract: "1"
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?database name is required}
+      POSTGRES_USER: ${POSTGRES_USER:?database user is required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?generated database password is required}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:?explicit loopback port is required}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+volumes:
+  postgres-data:
+    name: ${CRAFTCORE_PG_VOLUME:?owned volume is required}
+    labels: *ownership
+networks:
+  default:
+    name: ${CRAFTCORE_PG_NETWORK:?owned network is required}
+    labels: *ownership

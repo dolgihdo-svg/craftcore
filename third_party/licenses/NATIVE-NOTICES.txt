@@ -1,0 +1,29 @@
+Native component evidence — incomplete upstream notice clearance
+
+Полный пакет Community 0.1.5 поставляет original psycopg-binary 3.2.3 wheel.
+Прежнее source-only описание поставки историческое. Wheel identity отдельно
+подтверждена artifact freeze; этот файл сохраняет native identities и границу
+upstream notice/source evidence, а не объявляет новое нарушение или clearance.
+Its LGPL text is in LGPL-3.0.txt (with GPL-3.0.txt); package notices are in
+PYTHON-NOTICES.txt. Installed native library identities follow. Filenames and
+hashes do not establish exact upstream versions or complete native notices.
+Do not substitute notices from unrelated OS library versions. Exact native
+source/notice obligations remain pending before public distribution.
+Cryptography/bcrypt/cffi/uvloop and Rust extensions likewise need exact wheel
+embedded-component/source review; supplied package notices remain applicable.
+Playwright embedded notices are in PLAYWRIGHT-NOTICES.txt.
+
+libcom_err-2abe824b.so.2.1  SHA-256 5426dcb54dd01c9eedda05e2179f0e47114e8b48a534ffe9e94916e79471b257
+libcrypto-1736dd4b.so.3  SHA-256 d70a4c5c8caa404e962bd7a012c17671f51929909e2478a0cebe1b96046442a3
+libgssapi_krb5-497db0c6.so.2.2  SHA-256 2a74b0330ee973281b26f8ebe4acef0ebf9ee99c6b68497cf9151fff6c4c34e1
+libk5crypto-b1f99d5c.so.3.1  SHA-256 9844e5009e70a6ad2fb22b587306810fe2a7b1b9f6b9922daa1c78ba3466de27
+libkeyutils-dfe70bd6.so.1.5  SHA-256 c29e41b03cf4b2dffbfb4960946e2b42f82c0ca5d53d231d3f0fc597ba274488
+libkrb5-fcafa220.so.3.3  SHA-256 b2aab528ff4cab2144e5ce01b246ac09f574a072a53ff63ea81d6bb29b26b8f1
+libkrb5support-d0bcff84.so.0.1  SHA-256 6a71f57d748fef79b4e736d5348875545d0a224fa8928b5d62a3cf2647fc109f
+liblber-4b1ebfb2.so.2.0.200  SHA-256 ec2072f7bc419d55b8729040590564489afae4c297e6afee3f157abd45854177
+libldap-1031ced4.so.2.0.200  SHA-256 d4d9ee9d09181dc09e23c323eea15c91fabb54975d4c6c8194781bb91eecc226
+libpcre-9513aab5.so.1.2.0  SHA-256 02eda850e04931656d8af81f5171bff74d8bec1553d3d85c3d32d7fc5efe8864
+libpq-e876f02c.so.5.17  SHA-256 0e089dc7e6c22a1a98a1343e33c9396954ff032b41e73b4e2e21f8a97823a5af
+libsasl2-883649fd.so.3.0.0  SHA-256 182f02d5e474db227cda83abac7413d431d487c6c01afd0cd741e140cedc0f3a
+libselinux-0922c95c.so.1  SHA-256 d4fa8e7fb3add960a68325a59c9694244aea3213fd739a50815cb067c4965654
+libssl-a3315354.so.3  SHA-256 3511a40c3ff56fdd3a355236a4a37998df2a6e04ce8446a36a1040adc263d4cf

@@ -1,0 +1,12 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+# Direct client use: Codex app-server WebSocket (codex_app_server_protocol.py).
+websockets==16.0
+# Required by the retained browser_media module; matches the shared backend pin.
+playwright==1.62.0
+pydantic==2.10.4
+psycopg[binary]==3.2.3
+python-multipart==0.0.20
+telethon==1.44.0
+cryptography==43.0.3
+bcrypt==4.2.1

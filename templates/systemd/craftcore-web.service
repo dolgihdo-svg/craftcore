@@ -1,0 +1,20 @@
+[Unit]
+Description=CraftCore loopback web ingress
+Requires=craftcore-backend.service
+After=craftcore-backend.service
+
+[Service]
+Type=simple
+User=root
+RuntimeDirectory=craftcore-web
+RuntimeDirectoryMode=0755
+ExecStartPre=/usr/bin/install -d -o www-data -g www-data -m 0700 /run/craftcore-web/client-body /run/craftcore-web/proxy
+ExecStartPre=/usr/sbin/nginx -t -c /etc/craftcore/nginx.conf
+ExecStart=/usr/sbin/nginx -g "daemon off;" -c /etc/craftcore/nginx.conf
+Restart=on-failure
+RestartSec=2
+KillMode=control-group
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "craftcore-mcp-adapter"
+version = "0.1.0"
+description = "CraftCore MCP Integration -- Phase 1 stdio adapter, Phase 2 remote (Streamable HTTP) adapter"
+requires-python = ">=3.12"
+dependencies = [
+  # Official MCP Python SDK. Pinned exactly (not a range): verified at
+  # implementation time (see README.md "Protocol/SDK compatibility") to
+  # negotiate protocol revision 2025-06-18 with the Claude Code build this
+  # adapter was implemented against. mcp==2.0.0 was evaluated and rejected
+  # for Phase 1 -- it is a recent, structurally different major release
+  # (mcp.types split into a separate mcp_types distribution) with no
+  # verified compatibility record here.
+  "mcp==1.29.0",
+  # Loopback HTTP client to the existing CraftCore backend (docs/decisions/
+  # craftcore-mcp-integration-phase1-adr.md SS5.2/SS5.4). Pinned to match
+  # the exact version mcp==1.29.0 itself already depends on.
+  "httpx==0.28.1",
+  # Directly pinned because the peer-authorized UDS transport uses its
+  # AnyIO network stream API; version changes require security verification.
+  "httpcore==1.0.9",
+]
+
+# Installed into this app's own isolated venv (apps/mcp-adapter/.venv, never
+# the shared backend venv) so the resulting console script is a self-
+# contained executable, independent of the spawning process's cwd -- an MCP
+# client is not guaranteed to launch a stdio server with any particular
+# working directory.
+[project.scripts]
+craftcore-mcp-adapter = "craftcore_mcp_adapter.__main__:main"
+craftcore-mcp-adapter-remote = "craftcore_mcp_adapter.remote:main"
+
+[tool.setuptools]
+packages = ["craftcore_mcp_adapter"]

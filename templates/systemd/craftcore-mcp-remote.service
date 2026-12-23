@@ -1,0 +1,27 @@
+[Unit]
+Description=CraftCore optional Remote MCP adapter
+After=network-online.target craftcore-backend.service
+Requires=craftcore-backend.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+UMask=0077
+WorkingDirectory=/opt/craftcore/current/apps/mcp-adapter
+Environment=CRAFTCORE_BACKEND_URL=http://127.0.0.1:8000
+Environment=CRAFTCORE_MCP_BOOTSTRAP_SOCKET=/run/craftcore-mcp/bootstrap.sock
+Environment=CRAFTCORE_MCP_OAUTH_STATE_FILE=/var/lib/craftcore/mcp/oauth-state.json
+StateDirectory=craftcore/mcp
+StateDirectoryMode=0700
+# OAuth inputs are read only from Settings/Vault via the restricted socket.
+# 78 includes incomplete config, denied peer and bounded readiness exhaustion.
+ExecStart=/opt/craftcore/current/apps/mcp-adapter/.venv/bin/craftcore-mcp-adapter-remote
+Restart=on-failure
+RestartPreventExitStatus=78
+RestartSec=2
+KillMode=control-group
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,5100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #17201b;
+  background: #eef0eb;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr) 430px;
+  height: 100vh;
+  overflow: hidden;
+  background: #eef0eb;
+}
+
+.app-shell.workspace-fullscreen-mode {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.workspace-fullscreen-mode .left-panel,
+.workspace-fullscreen-mode .right-panel {
+  display: none;
+}
+
+.left-panel,
+.right-panel {
+  background: #f8f8f5;
+  border-color: #dcded7;
+  border-style: solid;
+  overflow: auto;
+}
+
+.left-panel {
+  border-width: 0 1px 0 0;
+  display: grid;
+  gap: 16px;
+  grid-template-rows: auto auto auto minmax(180px, 1fr) auto;
+  min-height: 0;
+  padding: 18px 14px;
+}
+
+.right-panel {
+  border-width: 0 0 0 1px;
+  padding: 22px 18px 28px;
+}
+
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 2px 4px 8px;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: #1f332d;
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.1;
+}
+
+.brand p,
+.chat-item small {
+  color: #68736d;
+  display: block;
+  font-size: 12px;
+  margin: 2px 0 0;
+}
+
+.section-title {
+  color: #5c675f;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.project-create-form input {
+  border: 1px solid #d5d7d0;
+  border-radius: 8px;
+  padding: 10px;
+  width: 100%;
+}
+
+.server-form input,
+.server-form select {
+  border: 1px solid #d5d7d0;
+  border-radius: 8px;
+  padding: 10px;
+  width: 100%;
+}
+
+.chat-toolbar button,
+.prompt-bar button,
+.chat-list-header button {
+  background: #1d5c4f;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  min-height: 38px;
+  padding: 0 14px;
+}
+
+.sidebar-section {
+  background: #fff;
+  border: 1px solid #deded8;
+  border-radius: 8px;
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+}
+
+.sidebar-section-header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.sidebar-section-header .section-title {
+  margin-bottom: 0;
+}
+
+.sidebar-section-header span {
+  color: #68736d;
+  font-size: 11px;
+}
+
+.sidebar-section select {
+  background: #f7f7f4;
+  border: 1px solid #d5d7d0;
+  border-radius: 8px;
+  color: #17201b;
+  min-height: 34px;
+  padding: 0 10px;
+  width: 100%;
+}
+
+.agent-empty {
+  color: #68736d;
+  display: grid;
+  font-size: 12px;
+  gap: 6px;
+}
+
+.agent-empty button {
+  background: #e6e7e1;
+  border: 0;
+  border-radius: 8px;
+  color: #26312b;
+  min-height: 30px;
+  padding: 0 10px;
+}
+
+.agent-note {
+  color: #68736d;
+  font-size: 12px;
+}
+
+.main-nav,
+.sidebar-controls {
+  display: grid;
+  gap: 8px;
+}
+
+.main-nav {
+  border-bottom: 1px solid #e2e4de;
+  padding-bottom: 14px;
+}
+
+.chat-list {
+  display: grid;
+  gap: 8px;
+  min-height: 0;
+  overflow: auto;
+  padding-top: 4px;
+}
+
+.chat-list-header {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.chat-list-header .section-title {
+  margin-bottom: 0;
+}
+
+.chat-list-header button {
+  background: #1f332d;
+  color: #fff;
+  font-size: 12px;
+  min-height: 30px;
+  padding: 0 10px;
+}
+
+.chat-search-input {
+  background: #fff;
+  border: 1px solid #d8dbd3;
+  border-radius: 8px;
+  color: #17201b;
+  min-height: 34px;
+  padding: 0 10px;
+  width: 100%;
+}
+
+.debug-logs-nav-row {
+  align-items: stretch;
+  display: grid;
+  gap: 6px;
+  grid-template-columns: 1fr auto;
+}
+
+.debug-logs-nav-row .nav-item {
+  min-width: 0;
+}
+
+.debug-clear-button {
+  align-items: center;
+  background: #e6e7e1;
+  border: 1px solid #cfd4c8;
+  border-radius: 8px;
+  color: #26312b;
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 700;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 10px;
+}
+
+.debug-clear-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.chat-item {
+  position: relative;
+}
+
+.chat-select-button,
+.chat-title-input {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #17201b;
+  display: grid;
+  gap: 2px;
+  padding: 10px;
+  text-align: left;
+  width: 100%;
+}
+
+.chat-select-button {
+  padding-right: 42px;
+}
+
+.chat-item.selected .chat-select-button,
+.chat-item:hover .chat-select-button {
+  background: #ecece7;
+  border-color: #d7d8d1;
+}
+
+.chat-title-input {
+  background: #fff;
+  border-color: #1d5c4f;
+  outline: 0;
+}
+
+.chat-menu-wrap {
+  position: absolute;
+  right: 4px;
+  top: 6px;
+}
+
+.chat-menu-button {
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: #68736d;
+  min-height: 28px;
+  padding: 0 8px;
+}
+
+.chat-menu-button:hover {
+  background: #dfe3dc;
+  color: #17201b;
+}
+
+.chat-menu {
+  background: #fff;
+  border: 1px solid #d6d8d1;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgb(23 32 27 / 12%);
+  min-width: 120px;
+  padding: 6px;
+  position: absolute;
+  right: 0;
+  top: 32px;
+  z-index: 3;
+}
+
+.chat-menu button {
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: #8a2f2f;
+  min-height: 30px;
+  padding: 0 8px;
+  text-align: left;
+  width: 100%;
+}
+
+.chat-menu button:hover {
+  background: #f4e7e4;
+}
+
+.sidebar-empty {
+  color: #68736d;
+  font-size: 12px;
+  padding: 8px 2px;
+}
+
+.nav-item {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #17201b;
+  min-height: 38px;
+  padding: 0 10px;
+  text-align: left;
+  width: 100%;
+}
+
+.nav-item:hover,
+.nav-item.selected {
+  background: #ecefeb;
+  border-color: #d7dcd4;
+}
+
+.nav-item span {
+  color: #68736d;
+  float: right;
+  font-size: 11px;
+}
+
+.center-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  min-height: 0;
+  min-width: 0;
+  background: #fbfbf8;
+}
+
+.chat-toolbar {
+  align-items: center;
+  background: #fbfbf8;
+  border-bottom: 1px solid #deded8;
+  display: flex;
+  gap: 10px;
+  justify-content: end;
+  min-height: 48px;
+  padding: 8px 20px;
+}
+
+.chat-toolbar button {
+  box-shadow: 0 1px 0 rgba(23, 32, 27, 0.05);
+}
+
+/* Workspace Overview and Work Result Projection Foundation (docs/decisions/
+   workspace-overview-work-result-projection-foundation-adr.md SS3.7): the
+   only chat-toolbar child pinned to the start -- .chat-toolbar itself uses
+   justify-content:end, so this auto margin is what keeps it visually
+   distinct from (and never grouped with) the Console label/Full screen
+   button, without restructuring the toolbar's layout for every other
+   child. */
+.workspace-overview-button {
+  margin-right: auto;
+}
+
+/* Chat and Runtime are two equal Workspace surfaces sharing the same
+   central slot: workspace-content stacks both surfaces in the same grid
+   cell, and only one is ever display:none at a time. This keeps the
+   Runtime surface's DOM node (and therefore its xterm instance and
+   WebSocket) permanently mounted regardless of which surface is active,
+   so switching Chat <-> Runtime never tears down a live Runtime session. */
+.workspace-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.workspace-surface {
+  display: grid;
+  grid-column: 1;
+  grid-row: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.workspace-surface-hidden {
+  display: none;
+}
+
+.conversation {
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 24px max(24px, 10vw);
+}
+
+.workspace-toolbar-label {
+  color: #68736d;
+  font-size: 13px;
+  margin-right: auto;
+}
+
+.terminal-preview {
+  background: #111814;
+  color: #dfe9e2;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.terminal-preview-toolbar {
+  align-items: center;
+  border-bottom: 1px solid #26352e;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 10px 16px;
+}
+
+.terminal-preview-status-group {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.terminal-preview-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.terminal-preview-actions button {
+  background: #25342d;
+  border: 1px solid #405348;
+  border-radius: 8px;
+  color: #edf2ef;
+  min-height: 28px;
+  padding: 0 10px;
+}
+
+.terminal-preview-actions button:disabled {
+  opacity: 0.5;
+}
+
+.terminal-status {
+  color: #9ca9a1;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.terminal-status-running {
+  color: #8bd8a7;
+}
+
+.terminal-status-error {
+  color: #e6a4a4;
+}
+
+.terminal-audit-warning {
+  background: #5c4320;
+  border: 1px solid #916a2b;
+  border-radius: 999px;
+  color: #ffd891;
+  font-size: 12px;
+  line-height: 1;
+  padding: 5px 8px;
+  white-space: nowrap;
+}
+
+.terminal-clipboard-notice {
+  background: #1c3b2c;
+  border: 1px solid #3a6b4d;
+  border-radius: 999px;
+  color: #8bd8a7;
+  font-size: 12px;
+  line-height: 1;
+  padding: 5px 8px;
+  white-space: nowrap;
+}
+
+.terminal-output-wrapper {
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.terminal-output {
+  bottom: 0;
+  left: 0;
+  padding: 8px;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+/* Expanded Console has an extra terminal cell row clipped while compact
+   layout is correct. The measured xterm row is about 15px (660px / 44 rows);
+   removing this element's existing 8px top and bottom reserve supplies one
+   real row without a magic-height compensation. ResizeObserver then refits
+   xterm and forwards the changed rows through the existing PTY resize path. */
+.workspace-fullscreen-mode .terminal-output {
+  padding-block: 0;
+}
+
+.terminal-output-placeholder {
+  align-items: center;
+  color: #68736d;
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  margin: 0;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+}
+
+.terminal-error {
+  color: #e6a4a4;
+  font-size: 12px;
+  padding: 0 16px 12px;
+}
+
+.terminal-error-actions {
+  padding: 0 16px 12px;
+}
+
+/* Project Workflow Product Model Clarification Revision 3 (docs/decisions/
+   project-workflow-product-model-clarification-adr.md §3.4 point 8, §9
+   companion fix). This element's `width` (min(710px, calc(100% + 198px)))
+   is deliberately allowed to be either wider OR narrower than its
+   container's content width, depending on viewport (right panel visible
+   vs. fullscreen vs. very wide monitors) -- `margin: 0 auto` alone only
+   centers correctly when the element is narrower than its container; when
+   wider (the common case with the right panel visible), an `auto` margin
+   on an overflowing box resolves to 0 per CSS, which left-aligns instead
+   of centering. `position: relative; left: 50%; transform:
+   translateX(-50%)`, with a *fixed* (non-auto) `margin`, centers correctly
+   regardless of which way the element overflows -- confirmed by real
+   browser measurement (Implementation self-review) at a moderate viewport
+   with the right panel visible (previously broken by an auto-margin-only
+   attempt at this same fix), a very wide desktop viewport, a narrow
+   viewport, and in fullscreen mode. This replaces the ADR's own literal
+   suggestion (margin: 0 auto, dropping left/transform entirely), which
+   only fixed the wide-viewport case and regressed the (more common)
+   right-panel-visible case -- see git history for that intermediate,
+   reverted attempt. The now-unneeded `.workspace-fullscreen-mode
+   .empty-chat-state { left: auto; transform: none; }` override (which
+   depended on `margin: 0 auto` doing the centering once fullscreen
+   stripped left/transform) was removed as part of this same fix -- this
+   rule alone already centers correctly in fullscreen. The narrow-viewport
+   override below (`width: 100%`) is unrelated to centering (the box
+   exactly fills its container there, so no centering shift is needed
+   either way) and is untouched. */
+.empty-chat-state {
+  color: #68736d;
+  display: grid;
+  gap: 0;
+  min-height: 100%;
+  align-content: start;
+  text-align: center;
+  justify-items: center;
+  margin: 0;
+  max-width: 710px;
+  padding: 76px 0 28px;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(710px, calc(100% + 198px));
+}
+
+.hero-mark {
+  align-items: center;
+  background: #e8f1ed;
+  border: 1px solid #dbe8e2;
+  border-radius: 999px;
+  color: #0b7a55;
+  display: flex;
+  font-size: 30px;
+  font-weight: 700;
+  height: 64px;
+  justify-content: center;
+  line-height: 1;
+  margin-bottom: 18px;
+  width: 64px;
+}
+
+.empty-chat-state h2 {
+  color: #17201b;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.empty-chat-state p {
+  color: #68736d;
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 10px 0 0;
+  max-width: 520px;
+}
+
+/* First-Run Guidance Foundation Phase 1: same guidance text/color language
+   as .composer-guard, adapted for the centered empty-chat-state layout.
+   Selector scoped as `.empty-chat-state p.empty-chat-guidance` so it wins
+   over the general `.empty-chat-state p` rule above without !important. */
+.empty-chat-state p.empty-chat-guidance {
+  background: #fff8df;
+  border: 1px solid #decf95;
+  border-radius: 8px;
+  color: #5f4d12;
+  font-size: 13px;
+  line-height: 1.4;
+  margin-top: 14px;
+  padding: 10px 12px;
+}
+
+.message {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 44px minmax(0, 1fr);
+  margin-bottom: 22px;
+}
+
+.avatar {
+  align-items: center;
+  background: #dfe3dc;
+  border-radius: 8px;
+  display: flex;
+  font-size: 12px;
+  font-weight: 700;
+  height: 36px;
+  justify-content: center;
+  width: 36px;
+}
+
+.message.user .avatar {
+  background: #d8e7e2;
+}
+
+/* Chat Execution Timeout Policy and other run failures rendered as a
+   synthetic assistant message (status: 'error') -- must never look like
+   a normal AI reply. Reuses the same red/danger palette already used for
+   .danger-action/.memory-error elsewhere in this file. */
+.message.message-error .avatar {
+  background: #f4d9d6;
+  color: #8a2f2f;
+}
+
+.message.message-error .bubble pre {
+  color: #8a2f2f;
+}
+
+/* Chat Run Cancellation Foundation Phase 1: a user-initiated Stop is not
+   a failure -- deliberately not the red/danger .message-error palette
+   above. Reuses the same neutral tone as .chat-run-status-state-queued. */
+.message.message-cancelled .avatar {
+  background: #f2f1ea;
+  color: #45524a;
+}
+
+.message.message-cancelled .bubble pre {
+  color: #45524a;
+}
+
+.bubble {
+  line-height: 1.5;
+  max-width: 860px;
+  padding-top: 5px;
+}
+
+.bubble pre,
+.logs pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: inherit;
+}
+
+/* First-Run Guidance Foundation Phase 1: transient live Chat Run status,
+   rendered in place of the streaming placeholder's plain text. Reuses the
+   existing bubble/message visual language -- no new color palette. */
+.chat-run-status {
+  align-items: center;
+  color: #68736d;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 14px;
+  gap: 8px;
+}
+
+.chat-run-status-agent {
+  color: #17201b;
+  font-weight: 600;
+}
+
+.chat-run-status-state {
+  background: #e8f1ed;
+  border-radius: 999px;
+  color: #0b7a55;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 9px;
+  text-transform: uppercase;
+}
+
+.chat-run-status-state-queued {
+  background: #f2f1ea;
+  color: #68736d;
+}
+
+.chat-run-status-elapsed {
+  color: #68736d;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Chat Run Cancellation Foundation Phase 1: sits inline in the same
+   status row above, so it is styled to match its compact scale rather
+   than reusing the larger .secondary-action/.danger-action buttons used
+   elsewhere in this file. */
+.chat-run-stop-button {
+  background: #e6e7e1;
+  border: 0;
+  border-radius: 999px;
+  color: #26312b;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 10px;
+}
+
+.chat-run-stop-button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+/* PEO Enforcement Foundation ADR Amendment 1 (docs/decisions/
+   peo-enforcement-foundation-adr.md SS5.26a): the persistent
+   paused-for-operator-decision banner shown in the transcript while a
+   Chat Run is waiting_for_human_approval. Reuses the existing
+   .proposal-card visual language (card surface, amber accent) so it reads
+   as an action the operator must take, not a transient status. */
+.chat-approval-pause {
+  align-items: flex-start;
+  background: #fff8ec;
+  border: 1px solid #e4b95d;
+  border-radius: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  margin: 8px 0 4px;
+  max-width: 680px;
+  padding: 14px;
+}
+
+.chat-approval-pause-text {
+  display: grid;
+  gap: 4px;
+  min-width: 240px;
+}
+
+.chat-approval-pause-text strong {
+  color: #17201b;
+  font-size: 14px;
+}
+
+.chat-approval-pause-text span {
+  color: #5c5138;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.chat-approval-pause-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chat-approval-pause-open {
+  background: #b9762b;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+}
+
+.chat-approval-pause-open:hover {
+  background: #a5661f;
+}
+
+.plan-summary-card {
+  background: #fff;
+  border: 1px solid #d6d8d1;
+  border-radius: 8px;
+  display: grid;
+  gap: 12px;
+  max-width: 680px;
+  padding: 14px;
+}
+
+.proposal-card {
+  background: #fff;
+  border: 1px solid #d6d8d1;
+  border-radius: 8px;
+  display: grid;
+  gap: 12px;
+  max-width: 760px;
+  padding: 14px;
+}
+
+.plan-summary-header {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.proposal-card-header {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.plan-summary-header strong {
+  font-size: 15px;
+}
+
+.proposal-card-header strong {
+  font-size: 15px;
+}
+
+.plan-summary-header span {
+  background: #eef2ef;
+  border: 1px solid #d9ded8;
+  border-radius: 999px;
+  color: #405148;
+  flex: 0 0 auto;
+  font-size: 12px;
+  padding: 3px 8px;
+}
+
+.proposal-card-header span {
+  background: #eef2ef;
+  border: 1px solid #d9ded8;
+  border-radius: 999px;
+  color: #405148;
+  flex: 0 0 auto;
+  font-size: 12px;
+  padding: 3px 8px;
+}
+
+.plan-summary-card p {
+  color: #2b332f;
+  font-size: 14px;
+  margin: 0;
+}
+
+.proposal-card p {
+  color: #2b332f;
+  font-size: 14px;
+  margin: 0;
+}
+
+.plan-summary-meta {
+  border-top: 1px solid #eceee8;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding-top: 12px;
+}
+
+.proposal-meta {
+  border-top: 1px solid #eceee8;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding-top: 12px;
+}
+
+.plan-summary-meta div {
+  min-width: 0;
+}
+
+.proposal-meta div {
+  min-width: 0;
+}
+
+.plan-summary-meta dt {
+  color: #68736d;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 3px;
+  text-transform: uppercase;
+}
+
+.proposal-meta dt {
+  color: #68736d;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 3px;
+  text-transform: uppercase;
+}
+
+.plan-summary-meta dd {
+  color: #17201b;
+  font-size: 13px;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.proposal-meta dd {
+  color: #17201b;
+  font-size: 13px;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.proposal-value,
+.proposal-reason {
+  display: grid;
+  gap: 6px;
+}
+
+.proposal-comparison {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.proposal-value strong,
+.proposal-reason strong {
+  color: #424c45;
+  font-size: 12px;
+}
+
+.proposal-value pre {
+  background: #f8f9f5;
+  border: 1px solid #e4e6df;
+  border-radius: 7px;
+  color: #17201b;
+  font-family: inherit;
+  margin: 0;
+  max-height: 260px;
+  overflow: auto;
+  padding: 10px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.proposal-value pre.proposal-empty-value {
+  color: #68736d;
+}
+
+/* Agent-Proposed Artifact->Milestone Link Foundation Phase 1: narrow
+   additions reusing .proposal-card/.proposal-meta/.proposal-reason above --
+   no new visual language, no redesign. */
+.proposal-milestone-status {
+  color: #68736d;
+}
+
+.proposal-not-actionable-explanation {
+  color: #68736d;
+  font-size: 13px;
+  margin: 0;
+}
+
+.proposal-status-note {
+  color: #405148;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Durable Decision Hydration Phase 1: the permanent, Decision-only
+   secondary line accompanying an approved status note -- never bold, so
+   it visually reads as a qualifier, not part of the primary claim. */
+.proposal-status-note-secondary {
+  color: #68736d;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+/* Durable Decision Hydration Phase 1: the shared, per-Chat hydration
+   warning banner -- reuses .proposal-card's own base styling, with a
+   distinct border so it reads as a platform notice, not a proposal. */
+.workspace-update-proposal-hydration-warning {
+  border-color: #a35b1f;
+}
+
+.workspace-update-proposal-hydration-warning p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: #405148;
+}
+
+/* CraftCore MVP Demo Experience Phase 1: a proposal card awaiting a human
+   decision gets a distinct accent so the Agent -> Proposal -> Approval step
+   reads as a decision point, not an ordinary chat reply. Purely additive to
+   the existing .proposal-card/.proposal-card-header rules above -- no
+   change to their base styling, no change to unrelated cards. */
+.proposal-card-pending {
+  border-color: #1d5c4f;
+  border-left-width: 3px;
+}
+
+.proposal-pending-badge {
+  background: #e3f0ec;
+  border: 1px solid #bcd9d1;
+  border-radius: 999px;
+  box-sizing: border-box;
+  color: #1d5c4f;
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 600;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 3px 8px;
+  white-space: normal;
+}
+
+/* CraftCore MVP Demo Experience Phase 1: a brief, self-clearing flash on
+   the exact Workspace field/Milestone a just-approved proposal changed --
+   a lightweight visual link between Approve and "Workspace updated" for
+   the golden-path demo. Pure UI feedback: no layout shift, no new markup
+   beyond a className, removed automatically a few seconds after Approve. */
+@keyframes workspace-update-flash {
+  0% {
+    background-color: #d3ece4;
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.workspace-update-highlight {
+  animation: workspace-update-flash 2.4s ease-out;
+  border-radius: 6px;
+}
+
+.action-panel {
+  align-items: center;
+  background: #fbfbf8;
+  border: 1px solid #d6d8d1;
+  border-radius: 8px;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  margin-top: 14px;
+  max-width: 560px;
+  padding: 12px;
+}
+
+.action-panel strong,
+.action-panel span {
+  display: block;
+}
+
+.action-panel strong {
+  font-size: 13px;
+}
+
+.action-panel span {
+  color: #68736d;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.action-buttons {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
+.action-buttons button {
+  border-radius: 8px;
+  min-height: 34px;
+  padding: 0 12px;
+}
+
+.primary-action {
+  background: #1d5c4f;
+  border: 0;
+  color: #fff;
+}
+
+.secondary-action {
+  background: #fff;
+  border: 1px solid #cfd2ca;
+  color: #26312b;
+}
+
+.overlay-backdrop {
+  background: rgb(23 32 27 / 28%);
+  display: grid;
+  bottom: 0;
+  left: 280px;
+  padding: 36px;
+  place-items: center;
+  position: fixed;
+  right: 0;
+  top: 0;
+  z-index: 20;
+}
+
+.agents-overlay {
+  background: #f7f7f4;
+  border: 1px solid #deded8;
+  border-radius: 8px;
+  box-shadow: 0 24px 70px rgb(23 32 27 / 18%);
+  display: grid;
+  gap: 18px;
+  max-height: calc(100vh - 72px);
+  max-width: 1040px;
+  overflow: auto;
+  padding: 22px;
+  width: min(100%, 1040px);
+}
+
+.tools-modal {
+  background: #f7f7f4;
+  border: 1px solid #deded8;
+  border-radius: 8px;
+  box-shadow: 0 24px 70px rgb(23 32 27 / 18%);
+  display: grid;
+  gap: 16px;
+  max-height: calc(100vh - 72px);
+  max-width: 1040px;
+  overflow: auto;
+  padding: 22px;
+  width: min(100%, 1040px);
+}
+
+.agents-view-header {
+  align-items: start;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.agents-view-header h2 {
+  font-size: 24px;
+  margin: 0 0 6px;
+}
+
+.agents-view-header p {
+  color: #68736d;
+  font-size: 14px;
+  margin: 0;
+}
+
+.tools-modal-header {
+  align-items: start;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.tools-modal-header h2 {
+  font-size: 24px;
+  margin: 0 0 6px;
+}
+
+.tools-modal-header span {
+  color: #68736d;
+  font-size: 14px;
+}
+
+.agents-setup-policy {
+  background: #fff8df;
+  border: 1px solid #decf95;
+  border-radius: 8px;
+  color: #5f4d12;
+  font-size: 13px;
+  line-height: 1.4;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+}
+
+.tools-policy {
+  background: #eef2ef;
+  border: 1px solid #d9ded8;
+  border-radius: 8px;
+  color: #405148;
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 10px 12px;
+}
+
+.overlay-close-icon {
+  background: #e6e7e1;
+  border: 0;
+  border-radius: 8px;
+  color: #26312b;
+  flex: 0 0 auto;
+  font-size: 20px;
+  height: 36px;
+  line-height: 1;
+  width: 36px;
+}
+
+.agent-card-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.tool-card-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.agent-card {
+  background: #fff;
+  border: 1px solid #deded8;
+  border-radius: 8px;
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+}
+
+.tool-card {
+  background: #fff;
+  border: 1px solid #deded8;
+  border-radius: 8px;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 16px;
+}
+
+.agent-card-header {
+  align-items: start;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.tool-card-header {
+  align-items: start;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.agent-card-header h3 {
+  font-size: 16px;
+  margin: 0 0 3px;
+}
+
+.tool-card-header h3 {
+  font-size: 16px;
+  margin: 0 0 3px;
+}
+
+.agent-card-header span {
+  color: #68736d;
+  display: block;
+  font-size: 12px;
+}
+
+.tool-card-header span {
+  color: #68736d;
+  display: block;
+  font-size: 12px;
+}
+
+.agent-card-header strong {
+  background: #eef2ef;
+  border: 1px solid #d9ded8;
+  border-radius: 999px;
+  color: #405148;
+  flex: 0 0 auto;
+  font-size: 12px;
+  padding: 3px 8px;
+  text-transform: capitalize;
+}
+
+.tool-card-header strong {
+  background: #f6eee6;
+  border: 1px solid #ead8c6;
+  border-radius: 999px;
+  color: #745235;
+  flex: 0 0 auto;
+  font-size: 12px;
+  padding: 3px 8px;
+  text-transform: capitalize;
+}
+
+.tool-card p {
+  color: #2b332f;
+  font-size: 13px;
+  margin: 0;
+}
+
+.tool-meta {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+}
+
+.tool-meta dt {
+  color: #68736d;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 3px;
+  text-transform: uppercase;
+}
+
+.tool-meta dd {
+  color: #17201b;
+  font-size: 13px;
+  margin: 0;
+  text-transform: capitalize;
+}
+
+.tool-detail {
+  display: grid;
+  gap: 6px;
+}
+
+.tool-detail strong {
+  color: #424c45;
+  font-size: 12px;
+}
+
+.tool-detail span {
+  color: #3f4a44;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.tool-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tool-chip-list span {
+  background: #eef2ef;
+  border: 1px solid #d9ded8;
+  border-radius: 999px;
+  color: #405148;
+  font-size: 12px;
+  padding: 3px 8px;
+}
+
+.tool-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tool-result {
+  background: #f7f7f4;
+  border: 1px solid #deded8;
+  border-radius: 8px;
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+}
+
+.tool-result-header {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.tool-result-header strong {
+  color: #26312b;
+  font-size: 13px;
+}
+
+.tool-result-header span {
+  background: #eef2ef;
+  border: 1px solid #d9ded8;
+  border-radius: 999px;
+  color: #405148;
+  font-size: 12px;
+  padding: 3px 8px;
+  text-transform: capitalize;
+}
+
+.tool-result-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+}
+
+.tool-result-meta dt {
+  color: #68736d;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 3px;
+  text-transform: uppercase;
+}
+
+.tool-result-meta dd {
+  color: #17201b;
+  font-size: 13px;
+  margin: 0;
+}
+
+.tool-output-block {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.tool-output-block strong {
+  color: #424c45;
+  font-size: 12px;
+}
+
+.tool-output-block pre {
+  background: #17201b;
+  border-radius: 6px;
+  color: #f7f7f4;
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 0;
+  max-height: 180px;
+  overflow: auto;
+  padding: 10px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.agent-card.unavailable .agent-card-header strong {
+  background: #f6eee6;
+  border-color: #ead8c6;
+  color: #745235;
+}
+
+.agent-health {
+  border: 1px solid #e1e4dc;
+  border-radius: 8px;
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+}
+
+.agent-health-header {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.agent-health-header span {
+  color: #68736d;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.agent-health-header strong {
+  border-radius: 999px;
+  font-size: 12px;
+  padding: 3px 8px;
+}
+
+.agent-health-counts {
+  color: #405148;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 12px;
+  gap: 6px 10px;
+  line-height: 1.35;
+}
+
+.agent-health p {
+  color: #8a4b2f;
+  font-size: 12px;
+  margin: 0;
+}
+
+.agent-health.health-ready .agent-health-header strong {
+  background: #e7f3ec;
+  color: #246342;
+}
+
+.agent-health.health-warning .agent-health-header strong,
+.agent-health.health-not-enough-data .agent-health-header strong {
+  background: #fff3d8;
+  color: #745235;
+}
+
+.agent-health.health-degraded .agent-health-header strong,
+.agent-health.health-needs-setup .agent-health-header strong {
+  background: #fbe6e2;
+  color: #8a342a;
+}
+
+.agent-card-answer {
+  display: grid;
+  gap: 4px;
+  margin: -6px 0 0;
+}
+
+.agent-card-answer div {
+  display: flex;
+  gap: 6px;
+}
+
+.agent-card-answer dt {
+  color: #68736d;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.agent-card-answer dd {
+  color: #17201b;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.agent-card-details-toggle {
+  align-self: flex-start;
+  background: none;
+  border: 1px solid #e1e4dc;
+  border-radius: 6px;
+  color: #405148;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 4px 10px;
+}
+
+.agent-card-details-toggle:hover {
+  background: #f4f5f0;
+}
+
+.agent-card-details {
+  border-top: 1px solid #e1e4dc;
+  display: grid;
+  gap: 16px;
+  padding-top: 16px;
+}
+
+.agent-card-meta {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+}
+
+.agent-card-meta dt {
+  color: #68736d;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 3px;
+  text-transform: uppercase;
+}
+
+.agent-card-meta dd {
+  color: #17201b;
+  font-size: 13px;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.agent-availability-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.agent-availability-list span {
+  background: #f4f5f0;
+  border: 1px solid #e1e4dc;
+  border-radius: 999px;
+  color: #405148;
+  font-size: 12px;
+  padding: 4px 8px;
+}
+
+.agent-card.unavailable .agent-availability-list span {
+  background: #fbf5ee;
+  border-color: #ead8c6;
+  color: #745235;
+}
+
+.agent-provider-list {
+  border-top: 1px solid #eceee8;
+  display: grid;
+  gap: 10px;
+  padding-top: 12px;
+}
+
+.agent-provider-list h4 {
+  color: #17201b;
+  font-size: 13px;
+  margin: 0;
+}
+
+.agent-provider-row {
+  background: #f8f9f4;
+  border: 1px solid #e1e4dc;
+  border-radius: 8px;
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+}
+
+.agent-provider-header {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: space-between;
+}
+
+.agent-provider-header strong {
+  color: #17201b;
+  font-size: 13px;
+}
+
+.agent-provider-header span {
+  color: #68736d;
+  font-size: 11px;
+}
+
+.agent-provider-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.agent-provider-chips span {
+  background: #fff;
+  border: 1px solid #dfe4dc;
+  border-radius: 999px;
+  color: #405148;
+  font-size: 11px;
+  padding: 3px 7px;
+}
+
+.agent-provider-row p {
+  color: #405148;
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.agent-card-actions {
+  align-items: center;
+  border-top: 1px solid #eceee8;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+}
+
+.agent-card-actions button {
+  background: #e6e7e1;
+  border: 0;
+  border-radius: 8px;
+  color: #26312b;
+  min-height: 32px;
+  padding: 0 10px;
+}
+
+.agent-card-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.agent-card-actions span {
+  color: #68736d;
+  font-size: 12px;
+}
+
+.agent-setup-guidance {
+  background: #f8f9f4;
+  border: 1px solid #dce3da;
+  border-radius: 8px;
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+}
+
+.agent-setup-guidance strong {
+  color: #17201b;
+  font-size: 13px;
+}
+
+.agent-setup-guidance p {
+  color: #405148;
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.agent-setup-guidance section {
+  display: grid;
+  gap: 6px;
+}
+
+.agent-setup-guidance h4 {
+  color: #26312b;
+  font-size: 12px;
+  margin: 0;
+}
+
+.agent-setup-guidance ol {
+  color: #405148;
+  display: grid;
+  font-size: 12px;
+  gap: 4px;
+  line-height: 1.45;
+  margin: 0;
+  padding-left: 18px;
+}
+
+.agent-discovery-result {
+  background: #f8f9f4;
+  border: 1px solid #e1e4dc;
+  border-radius: 8px;
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+}
+
+.agent-discovery-result div {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+
+.agent-discovery-result strong {
+  color: #17201b;
+  font-size: 13px;
+  text-transform: capitalize;
+}
+
+.agent-discovery-result span,
+.agent-discovery-result p {
+  color: #405148;
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.overlay-footer {
+  border-top: 1px solid #deded8;
+  display: flex;
+  justify-content: end;
+  padding-top: 14px;
+}
+
+.overlay-footer button {
+  background: #1d5c4f;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  min-height: 36px;
+  padding: 0 14px;
+}
+
+.modal-backdrop {
+  left: 0;
+  z-index: 30;
+}
+
+.confirm-modal {
+  background: #fff;
+  border: 1px solid #deded8;
+  border-radius: 8px;
+  box-shadow: 0 24px 70px rgb(23 32 27 / 18%);
+  display: grid;
+  gap: 10px;
+  max-width: 420px;
+  padding: 20px;
+  width: min(100%, 420px);
+}
+
+.project-remove-modal {
+  max-width: 560px;
+  width: min(100%, 560px);
+}
+
+.project-remove-error {
+  color: #b3261e;
+  font-size: 13px;
+}
+
+.milestone-create-error {
+  color: #b3261e;
+  font-size: 13px;
+}
+
+.runtime-safety-modal {
+  max-width: 520px;
+  width: min(100%, 520px);
+}
+
+.agent-interaction-backdrop {
+  z-index: 40;
+}
+
+.agent-interaction-task-modal,
+.agent-interaction-approval-overlay {
+  background: #fff;
+  border: 1px solid #deded8;
+  border-radius: 10px;
+  box-shadow: 0 24px 70px rgb(23 32 27 / 22%);
+  display: grid;
+  gap: 16px;
+  max-width: 620px;
+  padding: 22px;
+  width: min(100%, 620px);
+}
+
+.agent-interaction-task-modal h2,
+.agent-interaction-approval-overlay h2 {
+  font-size: 20px;
+  margin: 0;
+}
+
+.agent-interaction-prompt-field {
+  display: grid;
+  gap: 7px;
+}
+
+.agent-interaction-prompt-field span,
+.agent-interaction-heading span,
+.agent-interaction-request-details dt {
+  color: #5c675f;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.agent-interaction-prompt-field textarea {
+  border: 1px solid #cfd2ca;
+  border-radius: 8px;
+  line-height: 1.45;
+  min-height: 150px;
+  padding: 11px 12px;
+  resize: vertical;
+}
+
+.agent-interaction-heading {
+  display: grid;
+  gap: 4px;
+}
+
+.agent-interaction-request-details {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.agent-interaction-request-details > div {
+  display: grid;
+  gap: 5px;
+}
+
+.agent-interaction-request-details dd {
+  line-height: 1.45;
+  margin: 0;
+}
+
+.agent-interaction-request-details code {
+  background: #f1f3ef;
+  border: 1px solid #d8dad3;
+  border-radius: 7px;
+  display: block;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  overflow-wrap: anywhere;
+  padding: 10px;
+  white-space: pre-wrap;
+}
+
+.agent-interaction-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.agent-interaction-actions button {
+  border: 1px solid #cfd2ca;
+  border-radius: 8px;
+  min-height: 36px;
+  padding: 0 13px;
+}
+
+.agent-interaction-decision-actions {
+  border-top: 1px solid #e4e5e0;
+  padding-top: 14px;
+}
+
+.agent-interaction-reject-action {
+  background: #fff8f2;
+  border-color: #d9b69b !important;
+  color: #7a3d17;
+}
+
+.agent-interaction-error,
+.agent-interaction-status-message {
+  background: #fff2f0;
+  border: 1px solid #e1aaa2;
+  border-radius: 8px;
+  color: #7b2d24;
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 9px 11px;
+}
+
+.agent-interaction-status-message {
+  margin-top: 8px;
+}
+
+/* Execution Control clarification: this is the primary-row Stop Execution
+   control's active-state highlight, not an Agent Task/ACP-specific style --
+   Agent Task's own modal/overlay styling (.agent-interaction-*) is
+   untouched above. */
+.execution-stop-button-active {
+  background: #fff4e6;
+  border-color: #d8a66b !important;
+  color: #71410d;
+}
+
+.modal-dialog {
+  background: #fff;
+  border: 1px solid #deded8;
+  border-radius: 8px;
+  box-shadow: 0 24px 70px rgb(23 32 27 / 18%);
+  display: grid;
+  gap: 10px;
+  max-width: 420px;
+  padding: 20px;
+  width: min(100%, 420px);
+}
+
+.modal-dialog h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.modal-dialog p {
+  color: #17201b;
+  margin: 0;
+}
+
+.filename-conflict-field {
+  display: grid;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.filename-conflict-field span {
+  color: #5c675f;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.filename-conflict-field input {
+  border: 1px solid #d5d7d0;
+  border-radius: 8px;
+  padding: 10px;
+  width: 100%;
+}
+
+.server-form {
+  display: grid;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  /* room so the scrollbar never overlaps the inputs */
+  padding-right: 4px;
+}
+
+
+.server-form label {
+  display: grid;
+  gap: 5px;
+}
+
+.server-form label span {
+  color: #5c675f;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.server-form label small {
+  color: #7a857c;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.debug-overlay {
+  background: #f7f7f4;
+  border: 1px solid #deded8;
+  border-radius: 8px;
+  box-shadow: 0 24px 70px rgb(23 32 27 / 18%);
+  display: grid;
+  gap: 14px;
+  max-height: calc(100vh - 72px);
+  max-width: 900px;
+  padding: 20px;
+  width: min(100%, 900px);
+}
+
+.debug-header {
+  align-items: start;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.debug-header h2 {
+  font-size: 20px;
+  margin: 0 0 4px;
+}
+
+.debug-header p {
+  color: #68736d;
+  font-size: 13px;
+  margin: 0;
+}
+
+.debug-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.debug-toolbar button {
+  background: #e6e7e1;
+  border: 0;
+  border-radius: 8px;
+  color: #26312b;
+  min-height: 34px;
+  padding: 0 12px;
+}
+
+.debug-toolbar button.selected {
+  background: #1d5c4f;
+  color: #fff;
+}
+
+.diagnostics-export-warning {
+  color: #745235;
+  font-size: 12px;
+  margin: -4px 0 0;
+}
+
+.debug-log-list {
+  background: #fff;
+  border: 1px solid #deded8;
+  border-radius: 8px;
+  display: grid;
+  gap: 8px;
+  max-height: 560px;
+  overflow: auto;
+  padding: 10px;
+}
+
+.debug-empty {
+  color: #68736d;
+  font-size: 13px;
+  padding: 16px;
+}
+
+.debug-log-entry {
+  border-bottom: 1px solid #eceee8;
+  display: grid;
+  gap: 5px;
+  padding: 0 0 8px;
+}
+
+.debug-log-entry:last-child {
+  border-bottom: 0;
+}
+
+.debug-log-entry-failed strong {
+  color: #8a2f2f;
+}
+
+.debug-log-entry div {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+
+.debug-log-entry time {
+  color: #68736d;
+  font-size: 11px;
+}
+
+.debug-log-entry strong {
+  color: #17201b;
+  font-size: 12px;
+}
+
+.debug-log-entry div span {
+  color: #68736d;
+  font-size: 12px;
+}
+
+.debug-log-entry p {
+  font-size: 13px;
+  margin: 0;
+}
+
+.debug-log-entry p span {
+  color: #17201b;
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+.debug-log-entry p em {
+  color: #68736d;
+  font-style: normal;
+  margin-right: 8px;
+}
+
+.debug-log-entry details {
+  display: grid;
+  gap: 6px;
+}
+
+.debug-log-entry summary {
+  color: #68736d;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.debug-log-entry pre,
+.fatal-fallback pre {
+  background: #f4f4f1;
+  border: 1px solid #deded8;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  margin: 0;
+  overflow: auto;
+  padding: 8px;
+  white-space: pre-wrap;
+}
+
+.fatal-fallback {
+  display: grid;
+  gap: 12px;
+  min-height: 100vh;
+  padding: 32px;
+  place-content: center;
+}
+
+.fatal-fallback h1 {
+  font-size: 22px;
+  margin: 0;
+}
+
+.fatal-fallback p {
+  color: #68736d;
+  margin: 0;
+}
+
+.confirm-modal h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.confirm-modal p {
+  color: #17201b;
+  margin: 0;
+}
+
+.confirm-modal span {
+  color: #68736d;
+  font-size: 13px;
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: end;
+  margin-top: 8px;
+}
+
+.confirm-actions button {
+  border-radius: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+}
+
+/* Milestone Activity Linkage Foundation Phase 1: the smallest addition to
+   .confirm-modal needed for one <select> field -- no new form/field
+   system. */
+.milestone-link-selector-field {
+  display: grid;
+  gap: 4px;
+}
+
+.milestone-link-selector-field span {
+  color: #68736d;
+  font-size: 12px;
+}
+
+.milestone-link-selector-field select {
+  border: 1px solid #d8dad3;
+  border-radius: 8px;
+  min-height: 36px;
+  padding: 0 9px;
+}
+
+.danger-action {
+  background: #8a2f2f;
+  border: 0;
+  color: #fff;
+}
+
+.primary-action {
+  background: #1d5c4f;
+  border: 0;
+  color: #fff;
+}
+
+.secondary-action {
+  background: #e6e7e1;
+  border: 0;
+  color: #26312b;
+}
+
+.prompt-bar {
+  border-top: 1px solid #deded8;
+  padding: 14px max(24px, 10vw) 18px;
+}
+
+.prompt-bar.drag-active {
+  background: #eef2ef;
+}
+
+.attachment-row {
+  align-items: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+/* First-Run Guidance Foundation Phase 1, regrouped by Project Workflow
+   Entry Points -- MVP Integration Foundation (docs/decisions/project-
+   workflow-entry-points-mvp-integration-foundation-adr.md SS4.8): stable
+   visual groups (Execution and input / Workspace information / Project
+   workflow) replacing the single flat row -- each group stays a compact
+   horizontal cluster (label + its buttons) so the composer does not grow
+   taller than before; a light left border on non-first groups reads as a
+   toolbar divider without adding vertical space. Project Workflow Product
+   Model Clarification Revision 3 (docs/decisions/project-workflow-product-
+   model-clarification-adr.md SS5.5): the Project workflow group's `Prompt`
+   entry is a real button like every other entry in this row -- the earlier
+   non-button `Prompt Craft` marker this comment used to describe no longer
+   exists. UI Cleanup: Post-MVP Utilities & Right Panel Cleanup removed the
+   fourth "Post-MVP utilities" group (Server Setup/Code Analysis
+   prompt-macro buttons) as obsolete. */
+.composer-action-group {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.composer-action-group:not(:first-child) {
+  border-left: 1px solid #d6d8d1;
+  padding-left: 16px;
+}
+
+.composer-action-group-label {
+  color: #68736d;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.composer-action-group-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.attachment-row button {
+  background: #e6e7e1;
+  color: #26312b;
+  font-size: 12px;
+  min-height: 32px;
+  padding: 0 10px;
+  white-space: nowrap;
+}
+
+.attachment-row button:hover:not(:disabled) {
+  background: #f2f4ef;
+}
+
+.attachment-row button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.attachment-row span {
+  color: #68736d;
+  font-size: 12px;
+}
+
+.attachment-input {
+  display: none;
+}
+
+.composer {
+  align-items: end;
+  background: #fff;
+  border: 1px solid #d6d8d1;
+  border-radius: 8px;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 10px;
+}
+
+.composer textarea {
+  border: 0;
+  min-height: 58px;
+  outline: 0;
+  resize: vertical;
+}
+
+.send-error {
+  background: #fff2f0;
+  border: 1px solid #e1aaa2;
+  border-radius: 8px;
+  color: #7b2d24;
+  font-size: 13px;
+  line-height: 1.4;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+  padding: 10px 12px;
+}
+
+.composer-guard {
+  background: #fff8df;
+  border: 1px solid #decf95;
+  border-radius: 8px;
+  color: #5f4d12;
+  font-size: 13px;
+  line-height: 1.4;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+  padding: 10px 12px;
+}
+
+.pending-attachments,
+.message-attachments {
+  display: grid;
+  gap: 6px;
+}
+
+.pending-attachments {
+  margin-top: 8px;
+}
+
+.pending-attachment,
+.message-attachments span {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #deded8;
+  border-radius: 8px;
+  color: #2b332f;
+  display: flex;
+  font-size: 12px;
+  gap: 8px;
+  justify-content: space-between;
+  padding: 7px 9px;
+}
+
+.pending-attachment button {
+  background: transparent;
+  border: 0;
+  color: #8a2f2f;
+  min-height: 26px;
+  padding: 0 6px;
+}
+
+.pending-artifact-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.pending-artifact-input {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #deded8;
+  border-radius: 8px;
+  color: #2b332f;
+  display: flex;
+  font-size: 12px;
+  gap: 8px;
+  max-width: 220px;
+  padding: 7px 9px;
+}
+
+.pending-artifact-input span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pending-artifact-input button {
+  background: transparent;
+  border: 0;
+  color: #8a2f2f;
+  flex-shrink: 0;
+  min-height: 26px;
+  padding: 0 6px;
+}
+
+.artifact-input-warning {
+  background: #fff8df;
+  border: 1px solid #decf95;
+  border-radius: 8px;
+  color: #5f4d12;
+  font-size: 13px;
+  line-height: 1.4;
+  margin-top: 8px;
+  padding: 10px 12px;
+}
+
+.message-attachments {
+  margin-top: 10px;
+  max-width: 520px;
+}
+
+.message-artifacts {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  max-width: 360px;
+}
+
+.message-tool-invocations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.tool-invocation-chip {
+  background: #fff;
+  border: 1px solid #deded8;
+  border-radius: 999px;
+  color: #2b332f;
+  font-size: 12px;
+  padding: 5px 10px;
+}
+
+/* Agent Tool Continuation Lifecycle ADR SS5.15.1 item 3b: an executed
+   result-bearing tool whose result was NOT fed back to the agent is shown
+   as visually distinct from a normal executed result. */
+.tool-invocation-chip-not-fed-back {
+  background: #fff7e6;
+  border-color: #e6b877;
+  color: #6b4a12;
+}
+
+.tool-invocation-not-fed-back-note {
+  font-style: italic;
+}
+
+.artifact-card {
+  background: #fff;
+  border: 1px solid #deded8;
+  border-radius: 10px;
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+}
+
+.artifact-card-thumbnail {
+  border-radius: 6px;
+  max-height: 180px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.artifact-card-info {
+  display: grid;
+  gap: 2px;
+}
+
+.artifact-card-filename {
+  color: #2b332f;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.artifact-card-meta {
+  color: #6b756f;
+  font-size: 12px;
+}
+
+.artifact-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.artifact-card-actions button {
+  background: #f4f4f0;
+  border: 1px solid #deded8;
+  border-radius: 6px;
+  color: #2b332f;
+  font-size: 12px;
+  min-height: 28px;
+  padding: 0 10px;
+}
+
+.artifact-card-actions button:disabled {
+  color: #8a8f89;
+}
+
+/* Milestone Activity Linkage Foundation Phase 1: a compact badge on a
+   linked Artifact's card, reusing .artifact-card-meta's color/size
+   language rather than introducing a new visual scale. */
+.artifact-milestone-badge {
+  background: #eef3ee;
+  border: 1px solid #d8dad3;
+  border-radius: 999px;
+  color: #1d5c4f;
+  font-size: 11px;
+  padding: 2px 8px;
+  width: fit-content;
+}
+
+.right-panel {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+
+.sidebar-footer {
+  align-items: center;
+  border-top: 1px solid #e2e4de;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: auto minmax(0, 1fr);
+  padding: 14px 4px 0;
+}
+
+.user-avatar {
+  align-items: center;
+  background: #dfe5dd;
+  border-radius: 8px;
+  color: #26312b;
+  display: flex;
+  font-size: 12px;
+  font-weight: 700;
+  height: 34px;
+  justify-content: center;
+  width: 34px;
+}
+
+.sidebar-footer strong,
+.sidebar-footer span {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-footer strong {
+  font-size: 13px;
+}
+
+.sidebar-footer span {
+  color: #68736d;
+  font-size: 12px;
+}
+
+/* Role Execution Foundation (docs/decisions/
+   role-execution-foundation-adr.md SS3.10): replaces the former
+   .status-bar Status/Version composer-footer display. */
+/* Chat-scoped Run Error Notifications ADR SS10: one container for the three
+   selectors (single horizontal, wrapping row), the Run error strip and the
+   Device warnings. No overflow clipping: the option lists open upward. */
+.execution-controls {
+  background: #f4f5f1;
+  border-top: 1px solid #deded8;
+  min-width: 0;
+  padding: 6px max(24px, 10vw);
+}
+
+.execution-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.role-selector {
+  min-width: 0;
+  position: relative;
+}
+
+.role-selector-toggle {
+  background: transparent;
+  border: 1px solid #deded8;
+  border-radius: 4px;
+  color: #2f3a33;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 4px 10px;
+}
+
+.role-selector-toggle:hover {
+  background: #e9ebe4;
+}
+
+.role-selector-options {
+  background: #ffffff;
+  border: 1px solid #deded8;
+  border-radius: 6px;
+  bottom: calc(100% + 4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  left: 0;
+  max-height: 260px;
+  max-width: calc(100vw - 32px);
+  min-width: 220px;
+  overflow-y: auto;
+  padding: 4px;
+  position: absolute;
+  z-index: 20;
+}
+
+.role-option {
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  color: #2f3a33;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 6px 10px;
+  text-align: left;
+}
+
+.role-option:hover {
+  background: #f0f1ec;
+}
+
+.role-option.selected {
+  background: #e4ede6;
+  font-weight: 600;
+}
+
+.project-panel-title {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  min-height: 24px;
+  padding: 0 4px;
+}
+
+.project-panel-title h2 {
+  font-size: 17px;
+  line-height: 1;
+  margin: 0;
+}
+
+.project-panel-title span {
+  color: #26312b;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.project-card {
+  background: #f9faf7;
+  border: 1px solid #deded8;
+  border-radius: 8px;
+  box-shadow: 0 16px 36px rgba(32, 39, 35, 0.04);
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+}
+
+.lifecycle-panel {
+  gap: 14px;
+}
+
+.lifecycle-header,
+.workspace-header {
+  align-items: start;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.lifecycle-header strong,
+.workspace-header strong {
+  color: #17201b;
+  display: block;
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.workspace-header span {
+  color: #68736d;
+  display: block;
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+.project-rename-display {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+
+.project-rename-form {
+  display: grid;
+  gap: 6px;
+}
+
+.project-rename-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* First-Run Guidance Foundation Phase 1: proactive Workspace explanation,
+   same muted language as .workspace-header span above it. */
+.workspace-header-guidance {
+  color: #68736d;
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 6px 0 0;
+  max-width: 320px;
+}
+
+.lifecycle-form,
+.project-create-form,
+.project-create-panel,
+.project-select-panel,
+.milestone-create,
+.milestone-list,
+.milestone-item {
+  display: grid;
+  gap: 9px;
+}
+
+.project-create-panel,
+.project-select-panel {
+  border-top: 1px solid #e6e7e1;
+  padding-top: 12px;
+}
+
+.project-create-panel summary {
+  color: #424c45;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.project-create-panel[open] {
+  gap: 8px;
+}
+
+/* Reuses .memory-error's bounded-error color for bounded form validation. */
+.project-create-error {
+  color: #b3261e;
+  font-size: 12px;
+  padding: 2px 0 0;
+}
+
+.project-create-advanced summary {
+  color: #5c675f;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.project-create-advanced label {
+  display: grid;
+  gap: 7px;
+  margin-top: 9px;
+}
+
+.project-create-advanced label span {
+  color: #424c45;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.lifecycle-form {
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.lifecycle-form label {
+  display: grid;
+  gap: 7px;
+}
+
+.lifecycle-form label:nth-child(-n + 2) {
+  grid-column: 1 / -1;
+}
+
+.lifecycle-form label span {
+  color: #424c45;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.lifecycle-form input,
+.lifecycle-form textarea,
+.lifecycle-form select,
+.project-create-form input,
+.project-select-panel select,
+.milestone-create input,
+.milestone-create textarea,
+.milestone-item input,
+.milestone-item textarea,
+.milestone-item select {
+  background: #fff;
+  border: 1px solid #d8dad3;
+  border-radius: 7px;
+  color: #17201b;
+  min-height: 42px;
+  padding: 10px 12px;
+  width: 100%;
+}
+
+.lifecycle-form label:nth-child(n + 3) input,
+.lifecycle-form label:nth-child(n + 3) select {
+  min-height: 40px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+/* Project Plan Consistency Foundation Phase 1 (docs/decisions/
+   project-plan-consistency-foundation-phase1-adr.md SS5.4/SS5.5): Progress
+   and Status are read-only, server-computed values inside .lifecycle-form
+   -- same label/value visual language as the surrounding <label> elements
+   in this grid, but without an editable control. */
+.lifecycle-readonly-field {
+  display: grid;
+  gap: 7px;
+}
+
+.lifecycle-readonly-field span {
+  color: #424c45;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.lifecycle-readonly-field p {
+  color: #17201b;
+  margin: 0;
+  min-height: 40px;
+  padding: 10px 0 0;
+}
+
+.lifecycle-form textarea {
+  min-height: 62px;
+  resize: vertical;
+}
+
+.milestone-create textarea,
+.milestone-item textarea {
+  min-height: 54px;
+  resize: vertical;
+}
+
+.milestone-create {
+  border-top: 1px solid #e6e7e1;
+  padding-top: 12px;
+}
+
+.milestone-create summary {
+  color: #68736d;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.milestone-create[open] {
+  gap: 8px;
+}
+
+.milestone-section-header {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.milestone-section-header .section-title {
+  margin-bottom: 0;
+}
+
+.milestone-section-header button,
+.workspace-action-row button {
+  background: #fff;
+  border: 1px solid #d8dad3;
+  border-radius: 7px;
+  color: #26312b;
+  min-height: 34px;
+  padding: 0 12px;
+}
+
+.milestone-list {
+  gap: 0;
+}
+
+.milestone-empty {
+  color: #68736d;
+  font-size: 13px;
+  padding: 10px 0 0;
+}
+
+.memory-file-input {
+  display: none;
+}
+
+.memory-error {
+  color: #b3261e;
+  flex-shrink: 0;
+  font-size: 12px;
+  padding: 6px 0 0;
+}
+
+.memory-upload-button {
+  flex-shrink: 0;
+}
+
+/* Workspace Memory Foundation Phase 2 (docs/decisions/
+   workspace-memory-foundation-phase2-adr.md SS4.5). */
+.memory-duration-label {
+  color: #68736d;
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  gap: 4px;
+}
+
+.memory-duration-select {
+  background: #fff;
+  border: 1px solid #d8dad3;
+  border-radius: 7px;
+  color: #26312b;
+  font-size: 13px;
+  min-height: 34px;
+  padding: 0 8px;
+}
+
+.memory-document-expiry {
+  color: #68736d;
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
+.memory-document-list {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: 4px;
+  min-height: 0;
+  overflow-y: auto;
+  padding-top: 8px;
+}
+
+.memory-empty {
+  color: #68736d;
+  font-size: 13px;
+}
+
+.memory-document-item {
+  align-items: center;
+  display: flex;
+  font-size: 13px;
+  gap: 8px;
+}
+
+.memory-document-name {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.memory-document-size {
+  color: #68736d;
+  flex-shrink: 0;
+}
+
+.memory-button {
+  background: #fff;
+  border: 1px solid #d8dad3;
+  border-radius: 7px;
+  color: #26312b;
+  min-height: 34px;
+  padding: 0 12px;
+}
+
+.memory-modal {
+  background: #fff;
+  border: 1px solid #deded8;
+  border-radius: 8px;
+  box-shadow: 0 24px 70px rgb(23 32 27 / 18%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: min(80vh, 520px);
+  padding: 20px;
+  width: min(100%, 420px);
+}
+
+.snapshot-modal {
+  background: #fff;
+  border: 1px solid #deded8;
+  border-radius: 8px;
+  box-shadow: 0 24px 70px rgb(23 32 27 / 18%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: min(86vh, 720px);
+  overflow: hidden;
+  padding: 20px;
+  width: min(100%, 760px);
+}
+
+.memory-modal-header {
+  align-items: center;
+  display: flex;
+  flex-shrink: 0;
+  justify-content: space-between;
+}
+
+.snapshot-modal-header {
+  align-items: start;
+  display: flex;
+  flex-shrink: 0;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.memory-modal-header h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+/* First-Run Guidance Foundation Phase 1: proactive Memory explanation --
+   .memory-modal already applies gap:12px between children, so no extra
+   margin is needed here. */
+.memory-modal-guidance {
+  color: #68736d;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.snapshot-modal-header h2 {
+  font-size: 18px;
+  margin: 0 0 4px;
+}
+
+.snapshot-modal-header span {
+  color: #68736d;
+  font-size: 12px;
+}
+
+.snapshot-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: end;
+}
+
+/* Phase 9 ADR SS5.3: navigation reuses selectProject()/selectWorkspace()
+   verbatim -- these two groups are plain prev/next controls, not a second
+   selector's own visual language. */
+.snapshot-modal-navigation {
+  align-items: center;
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.snapshot-nav-group {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+}
+
+.snapshot-nav-group span {
+  color: #17201b;
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 80px;
+  text-align: center;
+}
+
+.snapshot-content {
+  display: grid;
+  gap: 12px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.snapshot-copy-status {
+  color: #2f7d5a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.snapshot-summary {
+  background: #eef3ee;
+  border: 1px solid #d8dad3;
+  border-radius: 8px;
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+}
+
+.snapshot-summary-main {
+  display: grid;
+  gap: 3px;
+}
+
+.snapshot-summary-main span {
+  color: #68736d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.snapshot-summary-main strong {
+  color: #17201b;
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+.snapshot-summary-main small {
+  color: #68736d;
+  font-size: 12px;
+}
+
+.snapshot-summary-grid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.snapshot-summary-grid div {
+  background: #fff;
+  border: 1px solid #e1e3dd;
+  border-radius: 7px;
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  padding: 8px;
+}
+
+.snapshot-summary-grid dt {
+  color: #68736d;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.snapshot-summary-grid dd {
+  color: #17201b;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.snapshot-section {
+  border: 1px solid #e1e3dd;
+  border-radius: 8px;
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+}
+
+.snapshot-section-title {
+  color: #17201b;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.snapshot-facts {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.snapshot-facts div {
+  display: grid;
+  gap: 3px;
+}
+
+.snapshot-facts dt {
+  color: #68736d;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.snapshot-facts dd {
+  color: #17201b;
+  font-size: 13px;
+  line-height: 1.35;
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.snapshot-missing-context {
+  background: #fff8df;
+  border: 1px solid #decf95;
+  border-radius: 7px;
+  display: grid;
+  gap: 5px;
+  padding: 9px;
+}
+
+.snapshot-missing-context strong {
+  color: #5f4d12;
+  font-size: 12px;
+}
+
+.snapshot-missing-context span {
+  color: #5f4d12;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.snapshot-list {
+  display: grid;
+  gap: 7px;
+}
+
+.snapshot-list > strong {
+  color: #424c45;
+  font-size: 12px;
+}
+
+.snapshot-list-item {
+  background: #f8f9f5;
+  border: 1px solid #e4e6df;
+  border-radius: 7px;
+  display: grid;
+  gap: 3px;
+  padding: 9px;
+}
+
+.snapshot-list-item span {
+  color: #17201b;
+  font-size: 13px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.snapshot-list-item small,
+.snapshot-list-item p,
+.snapshot-empty {
+  color: #68736d;
+  font-size: 12px;
+  line-height: 1.35;
+  margin: 0;
+}
+
+/* Workspace Activity Timeline UI Foundation Phase 1 -- narrowly scoped,
+   reusing the Snapshot modal's structure/measurements rather than a new
+   visual language (see the UI ADR section 13). */
+.activity-modal {
+  background: #fff;
+  border: 1px solid #deded8;
+  border-radius: 8px;
+  box-shadow: 0 24px 70px rgb(23 32 27 / 18%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: min(86vh, 720px);
+  overflow: hidden;
+  padding: 20px;
+  width: min(100%, 760px);
+}
+
+.activity-modal-header {
+  align-items: start;
+  display: flex;
+  flex-shrink: 0;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.activity-modal-header h2 {
+  font-size: 18px;
+  margin: 0 0 4px;
+}
+
+.activity-modal-header span {
+  color: #68736d;
+  font-size: 12px;
+}
+
+.activity-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: end;
+}
+
+.activity-body {
+  display: grid;
+  gap: 12px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.activity-empty {
+  color: #68736d;
+  font-size: 12px;
+  line-height: 1.35;
+  margin: 0;
+}
+
+.activity-list {
+  display: grid;
+  gap: 7px;
+}
+
+.activity-entry {
+  background: #f8f9f5;
+  border: 1px solid #e4e6df;
+  border-radius: 7px;
+  display: grid;
+  gap: 4px;
+  padding: 9px;
+}
+
+.activity-entry-header {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.activity-entry-badge {
+  background: #e4e8e1;
+  border-radius: 4px;
+  color: #424c45;
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 6px;
+  text-transform: uppercase;
+}
+
+.activity-entry-title {
+  color: #17201b;
+  flex: 1 1 auto;
+  font-size: 13px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.activity-entry-time {
+  color: #68736d;
+  flex-shrink: 0;
+  font-size: 11px;
+}
+
+.activity-entry-summary {
+  color: #68736d;
+  font-size: 12px;
+  line-height: 1.35;
+  margin: 0;
+}
+
+.activity-entry-metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.activity-entry-meta-item {
+  color: #68736d;
+  font-size: 11px;
+}
+
+.activity-entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.activity-entry-action {
+  background: #e6e7e1;
+  border: 0;
+  border-radius: 6px;
+  color: #26312b;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+}
+
+/* Reuses the existing soft-warning palette (see .snapshot-missing-context)
+   -- a partial-result notice, deliberately distinct from .memory-error. */
+.activity-warning {
+  background: #fff8df;
+  border: 1px solid #decf95;
+  border-radius: 7px;
+  display: grid;
+  gap: 5px;
+  padding: 9px;
+}
+
+.activity-warning p {
+  color: #5f4d12;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.activity-warning-list {
+  color: #5f4d12;
+  display: grid;
+  font-size: 12px;
+  gap: 2px;
+  line-height: 1.35;
+  margin: 0;
+  padding-left: 18px;
+}
+
+/* Workspace Overview and Work Result Projection Foundation (docs/decisions/
+   workspace-overview-work-result-projection-foundation-adr.md). Mirrors
+   .snapshot-modal/.snapshot-modal-header/.snapshot-modal-actions/
+   .snapshot-section/.snapshot-section-title/.snapshot-facts/.snapshot-list/
+   .snapshot-list-item/.snapshot-empty exactly -- reusing the Snapshot
+   modal's structure/measurements rather than a new visual language, same
+   as .activity-modal already does. A distinct prefix per overlay is the
+   established convention (see .activity-modal's own comment above), not a
+   new one introduced here. */
+.workspace-overview-modal {
+  background: #fff;
+  border: 1px solid #deded8;
+  border-radius: 8px;
+  box-shadow: 0 24px 70px rgb(23 32 27 / 18%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: min(86vh, 720px);
+  overflow: hidden;
+  padding: 20px;
+  width: min(100%, 960px);
+}
+
+.workspace-overview-modal-header {
+  align-items: start;
+  display: flex;
+  flex-shrink: 0;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.workspace-overview-modal-header h2 {
+  font-size: 18px;
+  margin: 0 0 4px;
+}
+
+.workspace-overview-modal-header span {
+  color: #68736d;
+  font-size: 12px;
+}
+
+.workspace-overview-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: end;
+}
+
+.workspace-overview-attention-banner {
+  background: #fff;
+  border: 1px solid #e1e3dd;
+  border-radius: 8px;
+  display: grid;
+  flex-shrink: 0;
+  gap: 10px;
+  padding: 12px;
+}
+
+.workspace-overview-attention-banner.has-items {
+  background: #fff8df;
+  border-color: #decf95;
+}
+
+/* Workspace Overview Temporal Views: mirrors the existing .workspace-tabs
+   pattern (main.tsx's Deployment/Server Setup mode switch) with a
+   3-column grid instead of 2 -- same visual language, not a new tab
+   convention. */
+.workspace-overview-tabs {
+  background: #fff;
+  border: 1px solid #e2e4de;
+  border-radius: 8px;
+  display: grid;
+  flex-shrink: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow: hidden;
+}
+
+.workspace-overview-tabs button {
+  background: #fff;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: #424c45;
+  font-weight: 700;
+  min-height: 40px;
+  padding: 0 10px;
+}
+
+.workspace-overview-tabs button.selected {
+  border-bottom-color: #1d745f;
+  color: #0f6f54;
+}
+
+.workspace-overview-body {
+  display: grid;
+  gap: 12px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.workspace-overview-section {
+  border: 1px solid #e1e3dd;
+  border-radius: 8px;
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+}
+
+.workspace-overview-section-title {
+  color: #17201b;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.workspace-overview-goal {
+  color: #17201b;
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+/* User-invoked Orchestrator Foundation Phase 1 (docs/decisions/
+   user-invoked-orchestrator-foundation-phase1-adr.md; project-intelligence-
+   foundation-phase1-adr.md SS3.4/SS3.6): a distinct accent border/background
+   -- never the same plain-text treatment as .workspace-overview-goal above
+   -- so an agent-authored recommendation is never visually mistaken for a
+   mechanical fact, even on adjacent lines. */
+.workspace-overview-orchestrator {
+  background: #f5f2ff;
+  border: 1px solid #d3c9f5;
+  border-radius: 8px;
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+}
+
+.workspace-overview-orchestrator p {
+  color: #17201b;
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.workspace-overview-facts {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  margin: 0;
+}
+
+.workspace-overview-facts div {
+  display: grid;
+  gap: 3px;
+}
+
+.workspace-overview-facts dt {
+  color: #68736d;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.workspace-overview-facts dd {
+  color: #17201b;
+  font-size: 13px;
+  line-height: 1.35;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.workspace-overview-list {
+  display: grid;
+  gap: 7px;
+}
+
+.workspace-overview-list-item {
+  background: #f8f9f5;
+  border: 1px solid #e4e6df;
+  border-radius: 7px;
+  display: grid;
+  gap: 3px;
+  padding: 9px;
+}
+
+.workspace-overview-list-item span {
+  color: #17201b;
+  font-size: 13px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.workspace-overview-list-item small,
+.workspace-overview-empty {
+  color: #68736d;
+  font-size: 12px;
+  line-height: 1.35;
+  margin: 0;
+}
+
+/* Workspace Artifacts Management Foundation Phase 2 (docs/decisions/
+   workspace-artifacts-management-foundation-phase2-adr.md). Mirrors
+   .activity-modal/.activity-modal-header/.activity-modal-actions/
+   .activity-empty exactly; .artifact-card* itself is reused unchanged
+   from the existing Chat message artifact card (no new rules added for
+   it here). */
+.artifacts-modal {
+  background: #fff;
+  border: 1px solid #deded8;
+  border-radius: 8px;
+  box-shadow: 0 24px 70px rgb(23 32 27 / 18%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: min(86vh, 720px);
+  overflow: hidden;
+  padding: 20px;
+  width: min(100%, 760px);
+}
+
+.artifacts-modal-header {
+  align-items: start;
+  display: flex;
+  flex-shrink: 0;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.artifacts-modal-header h2 {
+  font-size: 18px;
+  margin: 0 0 4px;
+}
+
+.artifacts-modal-header span {
+  color: #68736d;
+  font-size: 12px;
+}
+
+/* First-Run Guidance Foundation Phase 1: proactive Artifacts explanation,
+   additive to .artifacts-modal-header span above it. */
+.artifacts-modal-guidance {
+  color: #68736d;
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 6px 0 0;
+}
+
+.artifacts-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: end;
+}
+
+.artifacts-list {
+  display: grid;
+  gap: 10px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.artifacts-empty {
+  color: #68736d;
+  font-size: 12px;
+  line-height: 1.35;
+  margin: 0;
+}
+
+/* A Delete confirmation opening on top of the already-open Artifacts
+   overlay is the first nested-modal-over-modal case for a per-item
+   destructive action; .modal-backdrop alone (z-index: 30) is not enough
+   to guarantee it stacks above the Artifacts overlay's own backdrop --
+   same precedent as .agent-interaction-backdrop. */
+.artifacts-delete-backdrop {
+  z-index: 40;
+}
+
+.milestone-item {
+  background: #fff;
+  border: 1px solid #e2e4de;
+  border-radius: 0;
+  gap: 4px;
+  padding: 7px;
+}
+
+.milestone-item:first-child {
+  border-radius: 8px 8px 0 0;
+}
+
+.milestone-item:last-child {
+  border-radius: 0 0 8px 8px;
+}
+
+.milestone-item:only-child {
+  border-radius: 8px;
+}
+
+.milestone-item + .milestone-item {
+  border-top: 0;
+}
+
+.milestone-item button {
+  background: #eef3ee;
+  border: 1px solid #d8dad3;
+  border-radius: 7px;
+  color: #26312b;
+  min-height: 32px;
+  padding: 0 9px;
+}
+
+.milestone-row {
+  align-items: center;
+  display: grid;
+  gap: 6px;
+  grid-template-columns: minmax(0, 1fr) 82px 54px;
+}
+
+/* Milestone Activity Linkage Foundation Phase 1: a display-only count,
+   deliberately outside .milestone-row's fixed 3-column input grid. */
+.milestone-linked-count {
+  color: #68736d;
+  font-size: 11px;
+  padding: 2px 2px 0;
+}
+
+/* Disambiguates "counts unavailable" from a genuine zero -- reuses
+   .memory-error's bounded-error color, narrower font size to match the
+   Lifecycle panel's other small labels. */
+.milestone-linked-count-error {
+  color: #b3261e;
+  font-size: 11px;
+  padding: 4px 0 0;
+}
+
+.milestone-details {
+  color: #68736d;
+  display: grid;
+  font-size: 12px;
+  gap: 6px;
+}
+
+.milestone-details summary {
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+.milestone-details[open] {
+  padding-top: 4px;
+}
+
+.milestone-item .milestone-title-input,
+.milestone-item .milestone-status-input {
+  min-height: 34px;
+  padding: 7px 9px;
+}
+
+.milestone-item .milestone-description-input,
+.milestone-item .milestone-notes-input {
+  font-size: 12px;
+  min-height: 32px;
+  padding: 7px 9px;
+}
+
+/* Revision 2: relocated from the right panel's .project-action-stack
+   (removed -- no longer used anywhere) into Project View's Create Project
+   form; de-scoped so it applies directly rather than requiring that no
+   -longer-existing wrapper. */
+.project-create-action {
+  background: #fff;
+  border: 1px solid #1d745f;
+  border-radius: 7px;
+  color: #1d5c4f;
+  font-weight: 700;
+  min-height: 40px;
+  padding: 0 14px;
+}
+
+.workspace-panel {
+  gap: 12px;
+}
+
+.workspace-tabs {
+  background: #fff;
+  border: 1px solid #e2e4de;
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+}
+
+.workspace-tabs button {
+  background: #fff;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: #424c45;
+  font-weight: 700;
+  min-height: 44px;
+  padding: 0 10px;
+}
+
+.workspace-tabs button.selected {
+  border-bottom-color: #1d745f;
+  color: #0f6f54;
+}
+
+.workspace-action-row {
+  display: flex;
+  justify-content: stretch;
+}
+
+.workspace-action-row button {
+  width: 100%;
+}
+
+.placeholder,
+.logs {
+  background: #fff;
+  border: 1px solid #deded8;
+  border-radius: 8px;
+  color: #68736d;
+  min-height: 120px;
+  padding: 12px;
+}
+
+.logs {
+  color: #2b332f;
+  font-size: 12px;
+  max-height: 340px;
+  overflow: auto;
+}
+
+/* Runtime Sessions Concurrency and Live System Panel Foundation Phase 1
+   (docs/decisions/runtime-sessions-concurrency-and-live-system-panel-
+   foundation-phase1-adr.md SS11): compact current-value display, reusing
+   the same card/color language as .logs above -- no charts, no
+   thresholds, no color-coded warning states. */
+.live-system-panel {
+  background: #fff;
+  border: 1px solid #deded8;
+  border-radius: 8px;
+  color: #2b332f;
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  gap: 8px;
+  padding: 12px;
+}
+
+.live-system-metric {
+  align-items: baseline;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.live-system-metric-label {
+  color: #68736d;
+  flex-shrink: 0;
+}
+
+.live-system-metric-value {
+  text-align: right;
+}
+
+.live-system-error {
+  color: #68736d;
+}
+
+/* Implementation Review Must Fix 2: reuses the same muted tone as
+   .live-system-error above -- deliberately not a warning color, just
+   text distinguishing a stale/failed poll from a fresh one. */
+.live-system-stale-note {
+  color: #68736d;
+}
+
+/* Implementation Review Must Fix 2 (closure revision): same neutral,
+   muted tone -- a factual note about component telemetry coverage, not a
+   warning about any specific displayed value. */
+.live-system-telemetry-note {
+  color: #68736d;
+}
+
+.live-system-processes-button {
+  align-self: flex-start;
+}
+
+/* SS5.7: the right panel's read-only Quick Overview -- no input, textarea,
+   or mutation control appears in this block; every value below is plain
+   text. Editing any of these fields now requires the explicit navigation
+   step into Project View. */
+.quick-overview-fields {
+  display: grid;
+  gap: 10px;
+}
+
+.quick-overview-field span {
+  color: #68736d;
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.quick-overview-field p {
+  color: #26312b;
+  font-size: 13px;
+  margin: 2px 0 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.quick-overview-scalar-row {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.quick-overview-hint {
+  color: #68736d;
+  font-size: 11px;
+  margin: 0;
+}
+
+.milestone-list-readonly {
+  display: grid;
+  gap: 6px;
+}
+
+.milestone-item-readonly {
+  align-items: center;
+  background: #f4f5f1;
+  border: 1px solid #e2e4de;
+  border-radius: 6px;
+  display: flex;
+  font-size: 12px;
+  gap: 8px;
+  justify-content: space-between;
+  padding: 6px 10px;
+}
+
+.milestone-readonly-title {
+  color: #26312b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.milestone-readonly-status {
+  color: #68736d;
+  flex-shrink: 0;
+}
+
+/* SS5.7: Project View reuses the .overlay-backdrop/.modal-backdrop pattern
+   every other overlay in this file already uses (see
+   .workspace-overview-modal above), rather than introducing a new visual
+   language.
+   Width per Revision 2 (ADR SS5.7 leaves exact chrome/width as
+   implementation detail, explicitly permitting "the exact chrome, including
+   a wider, central-workspace presentation approximating Chat's usable
+   width"): Project View is now the complete Project management surface
+   (Project Information & Management, Architecture Plan, Project Plan), so
+   96% effectively uses the whole `.overlay-backdrop` canvas (itself already
+   the full area right of the left nav, wider than Chat's own central
+   column, which additionally cedes room to the right panel) instead of a
+   narrow, arbitrarily-capped modal; 1680px keeps line lengths reasonable on
+   very wide monitors. `min(96%, ...)` stays fully responsive down to narrow
+   viewports exactly as before. */
+.project-view-modal {
+  background: #fff;
+  border: 1px solid #deded8;
+  border-radius: 8px;
+  box-shadow: 0 24px 70px rgb(23 32 27 / 18%);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: min(92vh, 920px);
+  overflow: auto;
+  padding: 20px;
+  width: min(96%, 1680px);
+}
+
+.project-view-modal-header {
+  align-items: start;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.project-view-modal-header h2 {
+  font-size: 18px;
+  margin: 0 0 4px;
+}
+
+.project-view-modal-header span {
+  color: #68736d;
+  font-size: 12px;
+}
+
+.project-view-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: end;
+}
+
+/* Project Workflow Product Model Clarification Revision 3 (docs/decisions/
+   project-workflow-product-model-clarification-adr.md SS5.5): the Prompt
+   editor reuses the same .overlay-backdrop/.modal-backdrop pattern Project
+   View already established (.project-view-modal above). Width matches
+   .project-view-modal exactly. Height uses a fixed `height`, not
+   `max-height` as Project View does: Project View's own content (three
+   large sections) always exceeds 920px on its own, so `max-height` alone
+   already produces a consistently large box there -- Prompt's shorter
+   content (one textarea, one role panel, one action row) would not, so
+   `max-height` alone would leave it visibly smaller than Project despite
+   an identical cap. A fixed `height` guarantees the same actual
+   working-surface size regardless of content length; the working textarea
+   below already expands (flex: 1) to consume whatever interior space this
+   now-larger outer surface provides. */
+.prompt-editor-modal {
+  background: #fff;
+  border: 1px solid #deded8;
+  border-radius: 8px;
+  box-shadow: 0 24px 70px rgb(23 32 27 / 18%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: min(92vh, 920px);
+  overflow: auto;
+  padding: 20px;
+  width: min(96%, 1680px);
+}
+
+.prompt-editor-modal-header {
+  align-items: start;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.prompt-editor-modal-header h2 {
+  font-size: 18px;
+  margin: 0 0 4px;
+}
+
+.prompt-editor-modal-header span {
+  color: #68736d;
+  font-size: 12px;
+}
+
+.prompt-editor-textarea {
+  border: 1px solid #deded8;
+  border-radius: 6px;
+  flex: 1;
+  font-family: inherit;
+  font-size: 14px;
+  min-height: 320px;
+  padding: 12px;
+  resize: vertical;
+}
+
+.prompt-editor-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: end;
+}
+
+.prompt-editor-error {
+  color: #b3413a;
+  font-size: 12px;
+}
+
+.prompt-editor-notice {
+  color: #68736d;
+  font-size: 12px;
+}
+
+.prompt-generator-panel {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.prompt-generator-panel select {
+  flex: 0 1 auto;
+}
+
+.prompt-generator-panel input {
+  flex: 1 1 220px;
+  min-width: 160px;
+}
+
+.prompt-generator-unavailable {
+  color: #68736d;
+  font-size: 12px;
+}
+
+/* Platform Roles Library -- Product Capability Foundation Phase 2 (docs/
+   decisions/role-aware-prompt-builder-product-capability-foundation-
+   phase2-adr.md SS5.7): Settings' first real content. Reuses the same
+   .overlay-backdrop/.modal-backdrop pattern and visual language every
+   other overlay in this file already uses (.project-view-modal/
+   .prompt-editor-modal above) rather than introducing a new one. */
+.settings-modal {
+  background: #fff;
+  border: 1px solid #deded8;
+  border-radius: 8px;
+  box-shadow: 0 24px 70px rgb(23 32 27 / 18%);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: min(92vh, 820px);
+  overflow: auto;
+  padding: 20px;
+  width: min(92%, 1100px);
+}
+
+.settings-modal-header {
+  align-items: start;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.settings-modal-header h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+/* Settings section shell (Phase 3 ADR SS5.1): a minimal, two-level
+   nav + panel layout so "Roles" is one section of Settings rather than
+   the entire surface -- today's only section, structured so a future
+   section does not require redesigning this shell. */
+.settings-modal-layout {
+  display: flex;
+  flex: 1;
+  gap: 20px;
+  min-height: 320px;
+}
+
+.settings-sections-nav {
+  border-right: 1px solid #deded8;
+  flex: 0 0 160px;
+  padding-right: 16px;
+}
+
+.settings-sections-nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.settings-section-item {
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: default;
+  font: inherit;
+  padding: 8px 10px;
+  text-align: left;
+  width: 100%;
+}
+
+.settings-section-item.selected {
+  background: #eef4f0;
+  border-color: #6f9c86;
+  cursor: default;
+}
+
+.settings-section-panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.settings-section-panel-header h3 {
+  font-size: 15px;
+  margin: 0 0 4px;
+}
+
+.settings-section-panel-header span {
+  color: #68736d;
+  font-size: 12px;
+}
+
+.settings-modal-body {
+  display: flex;
+  flex: 1;
+  gap: 16px;
+  min-height: 260px;
+}
+
+.settings-roles-list {
+  border-right: 1px solid #deded8;
+  flex: 0 0 260px;
+  overflow: auto;
+  padding-right: 16px;
+}
+
+.settings-roles-list ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.settings-role-list-item {
+  align-items: stretch;
+  display: flex;
+  gap: 4px;
+}
+
+.settings-role-item {
+  align-items: center;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  flex: 1;
+  font: inherit;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.settings-role-delete-button {
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: #8a2f2f;
+  cursor: pointer;
+  flex: 0 0 auto;
+  font: inherit;
+  font-size: 12px;
+}
+
+.settings-role-delete-button:hover {
+  background: #f7e9e9;
+  border-color: #d9b3b3;
+}
+
+.settings-role-item:hover {
+  background: #f7f7f4;
+}
+
+.settings-role-item.selected {
+  background: #eef4f0;
+  border-color: #6f9c86;
+}
+
+.settings-role-badge {
+  border-radius: 999px;
+  font-size: 11px;
+  padding: 2px 8px;
+}
+
+.settings-role-badge.builtin {
+  background: #eef4f0;
+  color: #3d6b52;
+}
+
+.settings-role-badge.added {
+  background: #f0ece0;
+  color: #8a6d1f;
+}
+
+.settings-role-detail {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  overflow: auto;
+}
+
+.settings-role-detail-header {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.settings-role-detail-header h3 {
+  font-size: 15px;
+  margin: 0;
+}
+
+.settings-role-detail-placeholder {
+  color: #68736d;
+  font-size: 13px;
+}
+
+.settings-role-contract-text {
+  background: #f7f7f4;
+  border: 1px solid #deded8;
+  border-radius: 6px;
+  flex: 1;
+  font-family: inherit;
+  font-size: 13px;
+  margin: 0;
+  overflow: auto;
+  padding: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.settings-roles-loading,
+.settings-roles-empty {
+  color: #68736d;
+  font-size: 13px;
+}
+
+.settings-roles-error,
+.settings-import-error {
+  color: #b3413a;
+  font-size: 12px;
+}
+
+.settings-import-panel {
+  align-items: center;
+  border-top: 1px solid #deded8;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 16px;
+}
+
+.settings-import-panel input[type='text'] {
+  flex: 1 1 220px;
+  min-width: 160px;
+}
+
+/* Settings -> Secrets (Secure Credentials Vault Foundation Phase 1 ADR
+   SS5.7): a plain list of label / status / action rows with an inline
+   Add-Replace form. No Reveal control exists by design. */
+.settings-secrets-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: auto;
+}
+
+.settings-secrets-body h4 {
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+
+.settings-secrets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.settings-secret-row {
+  border: 1px solid #deded8;
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.settings-secret-row-main {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+}
+
+.settings-secret-label {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.settings-secret-status {
+  background: #f0ece0;
+  border-radius: 999px;
+  color: #8a6d1f;
+  font-size: 11px;
+  padding: 2px 8px;
+}
+
+.settings-secret-status.configured {
+  background: #eef4f0;
+  color: #3d6b52;
+}
+
+.settings-secret-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+}
+
+.settings-secret-form label {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  gap: 4px;
+}
+
+.settings-secret-form-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* Settings -> Platform Capabilities (Platform Capabilities ADR SS4.5):
+   read-only domain accordion; content comes only from the backend API. */
+.settings-capabilities-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: auto;
+}
+
+.settings-capability-domain {
+  border: 1px solid #deded8;
+  border-radius: 6px;
+}
+
+.settings-capability-domain-toggle {
+  align-items: center;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  display: flex;
+  gap: 12px;
+  padding: 8px 10px;
+  text-align: left;
+  width: 100%;
+}
+
+.settings-capability-domain-title {
+  flex: 1;
+  font-weight: 600;
+  min-width: 0;
+}
+
+.settings-capability-domain-count {
+  background: #eef4f0;
+  border-radius: 999px;
+  color: #3d6b52;
+  font-size: 11px;
+  padding: 2px 8px;
+}
+
+.settings-capability-domain-body {
+  border-top: 1px solid #deded8;
+  padding: 8px 10px;
+}
+
+.settings-capability-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.settings-capability-name {
+  font-weight: 600;
+}
+
+.settings-capability-description {
+  color: #4a554f;
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.settings-capability-access {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 6px 0 0;
+}
+
+.settings-capability-access-row {
+  display: flex;
+  font-size: 12px;
+  gap: 8px;
+}
+
+.settings-capability-access-row dt {
+  color: #68736d;
+  flex: 0 0 52px;
+}
+
+.settings-capability-access-row dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.settings-capability-limits {
+  color: #8a6d1f;
+  font-size: 12px;
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.project-view-section {
+  scroll-margin-top: 12px;
+}
+
+.project-view-section-focused {
+  border-color: #6f9c86;
+  box-shadow: 0 0 0 2px rgba(111, 156, 134, 0.35);
+}
+
+.project-view-section-header {
+  align-items: start;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.project-view-section-hint {
+  color: #68736d;
+  font-size: 12px;
+  margin: 2px 0 0;
+}
+
+.project-view-readonly-field {
+  display: grid;
+  gap: 2px;
+}
+
+.project-view-readonly-field span {
+  color: #68736d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.project-view-full-field {
+  display: grid;
+  gap: 7px;
+}
+
+.project-view-full-field > span {
+  color: #424c45;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.project-view-full-field textarea {
+  background: #fff;
+  border: 1px solid #d8dad3;
+  border-radius: 7px;
+  color: #17201b;
+  min-height: 140px;
+  padding: 10px 12px;
+  resize: vertical;
+  width: 100%;
+}
+
+.project-view-field-label {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* SS5.3: the visible marker that `architecture_notes` -- alone among the
+   five Lifecycle fields -- can receive an agent-proposed update via Chat. */
+.agent-proposal-badge {
+  background: #fff8df;
+  border: 1px solid #decf95;
+  border-radius: 999px;
+  color: #7a5f14;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  text-transform: none;
+}
+
+/* Project Plan's Current Stage/Progress/Status trio, relocated from the
+   original 5-field .lifecycle-form (Goal/Architecture Notes no longer sit
+   alongside them -- both moved to their own full-width sections above) --
+   overrides .lifecycle-form label:nth-child(-n + 2)'s full-span rule,
+   which targeted Goal/Architecture Notes specifically and no longer applies
+   here. Equal selector specificity; wins on source order. */
+.lifecycle-form.lifecycle-form-scalars-only label:nth-child(-n + 2) {
+  grid-column: auto;
+}
+
+@media (max-width: 980px) {
+  .app-shell {
+    grid-template-columns: 230px minmax(0, 1fr);
+  }
+
+  .overlay-backdrop {
+    left: 230px;
+  }
+
+  .right-panel {
+    display: none;
+  }
+
+  .snapshot-summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .left-panel {
+    display: none;
+  }
+
+  .overlay-backdrop {
+    left: 0;
+  }
+
+  .conversation,
+  .prompt-bar {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .empty-chat-state h2 {
+    font-size: 26px;
+  }
+
+  .empty-chat-state {
+    left: auto;
+    transform: none;
+    width: 100%;
+  }
+
+  .plan-summary-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .proposal-comparison {
+    grid-template-columns: 1fr;
+  }
+
+  .snapshot-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Managed-Machine Governance and Device Connections ADR SS13 item 11:
+   additive, bounded Device surface styling. Reuses the existing overlay,
+   .tool-result, .confirm-modal, .server-actions and .role-selector
+   structures -- these rules only add Device-specific labels and spacing. */
+
+/* Build Infrastructure ADR Phase 6: the Builds overlay reuses .artifacts-modal,
+   .artifacts-list, .artifact-card-*, .memory-error, .confirm-modal and
+   .danger-action; only the Build-specific pieces below are new. */
+
+/* The cancel confirmation sits above the Builds overlay (same precedent as
+   .artifacts-delete-backdrop above). */
+.project-files-confirm-backdrop {
+  z-index: 40;
+}
+
+/* Project Files overlay: reuses .artifacts-modal, .artifacts-list,
+   .memory-error, .confirm-modal and .danger-action. */
+.project-files-modal {
+  width: min(100%, 820px);
+}
+
+.project-files-path {
+  align-items: center;
+  display: flex;
+  flex-shrink: 0;
+  gap: 10px;
+}
+
+.project-files-breadcrumbs {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 13px;
+  gap: 4px;
+  min-width: 0;
+}
+
+.project-files-crumb {
+  background: none;
+  border: 0;
+  color: #2f6f4f;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.project-files-crumb:disabled {
+  color: #2f3a33;
+  cursor: default;
+  font-weight: 600;
+}
+
+.project-files-notice {
+  color: #2f3a33;
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
+.project-files-row {
+  align-items: center;
+  border: 1px solid #deded8;
+  border-radius: 8px;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 64px minmax(0, 1fr) 80px 170px auto;
+  padding: 6px 10px;
+}
+
+.project-files-kind {
+  color: #68736d;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.project-files-name {
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-files-name-link {
+  background: none;
+  border: 0;
+  color: #2f6f4f;
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0;
+}
+
+.project-files-size,
+.project-files-modified {
+  color: #68736d;
+  font-size: 12px;
+}
+
+
+/* Chat Console (docs/decisions/chat-console-unified-governed-execution-adr.md
+   SS10, SS21): a large read-only overlay over normal Chat. Reuses the shared
+   .overlay-backdrop; the viewport is exactly the provider PTY's fixed
+   geometry and scrolls instead of refitting. */
+.chat-console-modal {
+  background: #111814;
+  border: 1px solid #2c3a31;
+  border-radius: 8px;
+  box-shadow: 0 24px 70px rgb(23 32 27 / 38%);
+  color: #dfe9e2;
+  display: grid;
+  gap: 12px;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: calc(100vh - 72px);
+  max-width: 1400px;
+  padding: 16px;
+  width: min(100%, 1400px);
+}
+
+.chat-console-header {
+  align-items: start;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+
+.chat-console-header h2 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.chat-console-note {
+  color: #9bb0a2;
+  font-size: 12px;
+  margin: 4px 0 0;
+}
+
+.chat-console-status {
+  color: #8bd8a7;
+  font-size: 12px;
+  max-width: 420px;
+}
+
+.chat-console-status[data-phase='unavailable'],
+.chat-console-status[data-phase='reconnecting'] {
+  color: #e6c36b;
+}
+
+.chat-console-close {
+  background: #1d2a22;
+  border: 1px solid #2c3a31;
+  border-radius: 6px;
+  color: #dfe9e2;
+  cursor: pointer;
+  padding: 6px 12px;
+}
+
+.chat-console-viewport {
+  background: #111814;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* Chat-scoped Run Error Notifications ADR SS10.2/SS11: compact strip and the
+   full-error overlay. Long tokens must never widen the Chat layout. */
+.run-error-strip {
+  align-items: center;
+  background: #fff2f0;
+  border: 1px solid #e1aaa2;
+  border-radius: 6px;
+  color: #7b2d24;
+  display: flex;
+  font-size: 12px;
+  gap: 8px;
+  margin-top: 6px;
+  min-width: 0;
+  padding: 3px 6px 3px 10px;
+}
+
+.run-error-strip-indicator {
+  flex: none;
+  font-weight: 700;
+}
+
+.run-error-strip-summary {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.run-error-strip-action,
+.run-error-strip-dismiss {
+  background: transparent;
+  border: 1px solid #e1aaa2;
+  border-radius: 4px;
+  color: #7b2d24;
+  cursor: pointer;
+  flex: none;
+  font-size: 12px;
+  padding: 2px 8px;
+}
+
+.run-error-strip-dismiss {
+  line-height: 1;
+  padding: 2px 7px;
+}
+
+.run-error-strip-action:hover,
+.run-error-strip-dismiss:hover {
+  background: #fbe3df;
+}
+
+.run-error-modal {
+  max-height: min(90vh, 860px);
+  max-width: 100%;
+  min-width: 0;
+  width: min(100%, 980px);
+}
+
+.run-error-modal-heading {
+  min-width: 0;
+}
+
+.run-error-modal-heading span {
+  overflow-wrap: anywhere;
+}
+
+.run-error-modal-body {
+  background: #f7f7f4;
+  border: 1px solid #deded8;
+  border-radius: 6px;
+  flex: 1 1 auto;
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 0;
+  min-height: 0;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding: 10px 12px;
+  white-space: pre-wrap;
+}
+
+.run-error-modal-copy-status {
+  align-self: center;
+  color: #68736d;
+  font-size: 12px;
+  margin-right: auto;
+}
+
+/* Shared recovery instructions must remain styled without private CSS. */
+.platform-control-recovery {
+  background: #f4f5f1;
+  border: 1px solid #deded8;
+  border-radius: 8px;
+  display: grid;
+  font-size: 12px;
+  gap: 4px;
+  padding: 8px 10px;
+}
+
+.platform-control-recovery code {
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+/* Settings -> Platform Control: the Restart / Stop actions as visible rectangular
+   buttons below their descriptions, left-aligned. Scoped classes, so the shared
+   .secondary-action / .danger-action rules and the other Settings tabs are untouched. */
+.platform-control-actions {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 4px;
+}
+
+.platform-control-button {
+  border-radius: 6px;
+  font-weight: 600;
+  min-height: 36px;
+  min-width: 96px;
+  padding: 0 18px;
+}
+
+.platform-control-button-restart {
+  background: #fff;
+  border: 1px solid #1d5c4f;
+  color: #1d5c4f;
+}
+
+.platform-control-button-restart:hover:not(:disabled) {
+  background: #eef4f0;
+}
+
+.platform-control-button-stop {
+  background: #c62828;
+  border: 1px solid #c62828;
+  color: #fff;
+}
+
+.platform-control-button-stop:hover:not(:disabled) {
+  background: #a81f1f;
+  border-color: #a81f1f;
+}
+
+.platform-control-button:focus-visible {
+  outline: 2px solid #1d5c4f;
+  outline-offset: 2px;
+}
+
+.platform-control-button-stop:focus-visible {
+  outline-color: #c62828;
+}

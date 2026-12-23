@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "paths": {
+      "@edition": [
+        "src/public/entry.tsx"
+      ]
+    }
+  },
+  "include": [
+    "src/*.ts",
+    "src/*.tsx",
+    "src/shared",
+    "src/public"
+  ]
+}

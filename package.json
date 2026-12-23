@@ -1,0 +1,17 @@
+{
+  "name": "ai-dev-console",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev:web": "npm --workspace apps/web run dev:public",
+    "build:web": "npm --workspace apps/web run build:public",
+    "build:web:public": "npm --workspace apps/web run build:public",
+    "preview:web": "npm --workspace apps/web run preview:public",
+    "test:web": "npm --workspace apps/web run test:public",
+    "test:public": "python3 -B tests/public/check_source.py && python3 -B -m unittest discover -s tests/public -p test_installation_layout.py",
+    "test:public:runtime": "python3 -B tests/public/check_runtime.py"
+  },
+  "workspaces": [
+    "apps/web"
+  ]
+}

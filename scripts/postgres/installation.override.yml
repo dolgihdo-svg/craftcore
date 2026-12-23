@@ -1,0 +1,17 @@
+# Fresh dedicated installation: bootstrap administrator never reaches backend.env.
+services:
+  postgres:
+    environment:
+      POSTGRES_USER: ${POSTGRES_BOOTSTRAP_USER:?bootstrap administrator is required}
+      POSTGRES_PASSWORD: ${POSTGRES_BOOTSTRAP_PASSWORD:?bootstrap password is required}
+      CRAFTCORE_APP_ROLE: ${POSTGRES_USER:?application role is required}
+      CRAFTCORE_APP_PASSWORD: ${POSTGRES_PASSWORD:?application password is required}
+    volumes:
+      - type: bind
+        source: ${CRAFTCORE_PG_INIT_SCRIPT:?verified installation init script is required}
+        target: /docker-entrypoint-initdb.d/10-init-installation.sh
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${CRAFTCORE_APP_ROLE} -d $${POSTGRES_DB}"]

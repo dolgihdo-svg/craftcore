@@ -1,0 +1,39 @@
+[Unit]
+Description=CraftCore backend
+After=network-online.target craftcore-postgres.service
+Requires=craftcore-postgres.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/craftcore/current
+EnvironmentFile=/etc/craftcore/backend.env
+Environment=CRAFTCORE_INSTALL_STATE_FILE=/var/lib/craftcore/install-state.json
+Environment=CRAFTCORE_SYSTEMD_UNIT_PREFIX=craftcore-
+Environment=CRAFTCORE_PRODUCT_ROOT=/var/lib/craftcore/products
+Environment=CRAFTCORE_AGENT_STATE_ROOT=/var/lib/craftcore/agent-state
+Environment=ADC_UPLOADS_DIR=/var/lib/craftcore/platform/uploads
+Environment=ADC_PROJECTS_FILE=/var/lib/craftcore/platform/projects.json
+Environment=CHAT_EXECUTION_TIMEOUT_SECONDS=10800
+# Keep core startup available when the source credential file is absent.
+# systemd 255 uses SetCredential only if LoadCredential did not supply this ID.
+# This public, deliberately invalid marker is NOT a Fernet key. Vault remains
+# unavailable; no replacement key or environment fallback is introduced.
+LoadCredential=craftcore_credential_master_key:/etc/craftcore/credential_master_key
+SetCredential=craftcore_credential_master_key:unconfigured
+RuntimeDirectory=craftcore-mcp
+RuntimeDirectoryMode=0700
+# Provision protected token state before admitting Product Runs; the adapter
+# shares this persistent directory and the installation masks it explicitly.
+StateDirectory=craftcore/mcp
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/opt/craftcore/current/.venv/bin/python -m uvicorn app.main:app --app-dir /opt/craftcore/current/apps/server --host 127.0.0.1 --port 8000
+Restart=on-failure
+RestartSec=2
+KillMode=control-group
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

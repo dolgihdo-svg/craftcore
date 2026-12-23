@@ -1,0 +1,746 @@
+CraftCore Community License / Лицензия CraftCore Community
+Version 1.0 / Версия 1.0
+
+РУССКИЙ ТЕКСТ / RUSSIAN TEXT
+
+Правообладатель: Dolgikh Dmitrii / Долгих Дмитрий Олегович.
+Это указание не означает заявления права собственности на материалы третьих
+лиц или на самостоятельно созданные другими лицами изменения либо иные
+произведения.
+
+1. Область применения и определения
+
+«Лицензиар» — указанный выше правообладатель, исключительно в пределах прав,
+которыми Лицензиар обладает или которые он уполномочен предоставлять по
+лицензии. «Вы» — физическое лицо или организация, осуществляющие права по
+настоящей Лицензии.
+
+«CraftCore Community Edition», «CraftCore» или «Платформа» означает исходный
+код, объектный код, двоичные файлы, документацию, шаблоны и активы, прямо
+выпущенные Лицензиаром как CraftCore Community Edition на условиях настоящей
+Лицензии, включая охраняемые материалы CraftCore, сохранённые в Изменённой
+версии Платформы. Неопубликованная полная/закрытая платформа CraftCore и её
+дополнительные компоненты не входят в область настоящей Лицензии.
+Распространение Community Edition не создаёт обязанности раскрывать,
+лицензировать или выпускать их.
+
+«Официальная неизменённая версия» — полное подлинное содержимое версии
+CraftCore Community Edition, официально опубликованной Лицензиаром или прямо
+разрешённой им к выпуску. Оригинальные охраняемые программные компоненты и
+исходный код CraftCore должны оставаться неизменёнными; настоящая Лицензия, все
+применимые уведомления об авторских правах, атрибуции и происхождении, а также
+все необходимые лицензии и уведомления третьих лиц должны быть сохранены.
+Должны сохраняться точный исходный идентификатор версии и сведения о её
+происхождении, позволяющие отличить её от изменённой или самостоятельно
+собранной версии платформы. Идентификатор версии сам по себе не подтверждает
+подлинность; изменённый пакет с официальным номером версии не становится
+Официальной неизменённой версией. Официальный дистрибутивный пакет — это пакет,
+фактически опубликованный Лицензиаром; переупаковка сторонним лицом
+неизменённого официального содержимого сама по себе не означает, что новый архив
+опубликован или одобрен Лицензиаром. Модификация, удаление или замена
+охраняемого содержимого, изменение бренда либо изменённый или новый установщик
+или исполняемый файл не образуют Официальную неизменённую версию.
+
+«Изменённая версия Платформы» — копия или переработка Платформы, в которой
+охраняемые материалы CraftCore были изменены, переведены, выпущены под другим
+брендом или объединены в другой дистрибутив платформы. Она не включает
+Независимый результат, Официальную неизменённую версию или отдельно
+лицензированный материал третьих лиц сам по себе. Переупаковка неизменённого
+официального содержимого, разрешённая разделом 4.1, сама по себе не образует
+Изменённую версию Платформы. Конфигурация и операционные данные, созданные при
+установке или запуске Платформы, сами по себе не образуют Изменённую версию
+Платформы.
+
+«Независимый результат» — самостоятельно разработанное приложение, веб-сайт,
+бот, документ, сценарий, пакет или иное произведение, созданное путём
+использования CraftCore в качестве инструмента, а не являющееся копией или
+переработкой охраняемых материалов платформы CraftCore. Одно лишь использование
+CraftCore при разработке не делает результат производным от CraftCore.
+Включение в произведение охраняемых материалов CraftCore или третьих лиц должно
+оцениваться отдельно.
+
+«Публичная размещаемая платформенная услуга» означает предоставление доступа к
+самому CraftCore или к Изменённой версии Платформы, позволяющего третьим лицам
+использовать возможности консоли разработки, рабочих процессов или
+эквивалентные возможности платформы в качестве размещаемой или управляемой
+услуги. Она не включает внутреннюю установку организации, используемую её
+уполномоченным персоналом, доступ подрядчика исключительно в соответствии с
+разделом 6, а также предоставление или размещение Независимого результата.
+
+«Распространение» означает продажу, сдачу в аренду или прокат, сублицензирование,
+передачу, публикацию, загрузку, предоставление общего доступа или иное
+предоставление третьему лицу копии Платформы в исходной или
+объектной/двоичной форме, за плату или бесплатно. Оно не включает
+воспроизведение исключительно для Вашего собственного разрешённого
+использования, внутренние копии и доступ для уполномоченного персонала
+организации, резервное копирование, миграцию или обслуживание, владение копией
+подрядчиком исключительно в соответствии с разделом 6 либо деятельность в
+пределах отдельного разрешения GitHub, сохраняемого разделом 4.4.
+
+2. Принятие условий, объём лицензии, территория и срок
+
+В отношении копии, выпущенной на условиях принятой версии настоящей Лицензии,
+полный двуязычный текст и точный идентификатор версии настоящей Лицензии должны
+быть доступны Вам до принятия. Устанавливая, запуская, воспроизводя, изменяя,
+распространяя или иным образом используя такую копию способом, требующим
+разрешения Лицензиара, после предоставления Вам возможности ознакомиться с этими
+условиями, Вы принимаете настоящую Лицензию. Одно лишь прочтение условий не
+является принятием. Процесс установки может дополнительно предусматривать явное
+принятие через графический интерфейс, интерактивный интерфейс командной строки
+или явно авторизованный неинтерактивный механизм. Ни один конкретный технический
+способ, включая флажок, не является исключительным способом принятия, и повторное
+принятие при каждом запуске не требуется. Если Вы действуете от имени организации,
+Вы заявляете, что обладаете полномочиями связывать её обязательствами. Агент
+искусственного интеллекта сам по себе не обладает самостоятельными полномочиями
+принимать условия от имени пользователя или организации; такое принятие должно
+быть явно авторизовано соответствующим пользователем или организацией. Если Вы
+не принимаете условия, не осуществляйте права, предлагаемые настоящей Лицензией.
+Права, независимо доступные по применимому праву, условиям GitHub или лицензии
+третьих лиц, не затрагиваются.
+
+При соблюдении этих условий Лицензиар предоставляет Вам неисключительную,
+действующую по всему миру, безвозмездную лицензию на срок действия применимых
+исключительных прав, если она не будет прекращена в соответствии с разделом 11,
+на совершение только видов деятельности, прямо разрешённых ниже. За эти виды
+деятельности Лицензиару не уплачиваются сборы или роялти. Право собственности
+на Платформу не передаётся. Права, прямо не предоставленные, сохраняются за
+Лицензиаром с учётом прав, которые не могут быть правомерно исключены, и
+отдельных разрешений, указанных в настоящей Лицензии.
+
+3. Разрешённое использование и частные изменения
+
+Вы можете бесплатно:
+(a) загружать Официальную неизменённую версию от Лицензиара или из другого
+    правомерного источника, воспроизводить её в объёме, необходимом для
+    разрешённого использования, устанавливать и запускать её, а также создавать
+    резервные копии;
+(b) использовать её в личных, образовательных, исследовательских, внутренних
+    организационных и внутренних коммерческих целях, включая производственную
+    эксплуатацию и разработку коммерческого программного обеспечения, без
+    ограничения размера организации;
+(c) изучать и исследовать её публично выпущенный исходный код, изменять его для
+    Вашего собственного разрешённого использования, поддерживать внутренние
+    настроенные установки, а также выполнять обоснованно необходимые адаптацию,
+    миграцию и обслуживание;
+(d) самостоятельно размещать её для Вашего личного использования или внутренней
+    деятельности Вашей организации, включая оплату контролируемой Вами
+    инфраструктуры; и
+(e) использовать её для разработки коммерческого программного обеспечения и
+    предоставления коммерческих услуг, а также создавать, распространять,
+    продавать и лицензировать Независимые результаты.
+
+Роялти CraftCore не взимаются только за то, что CraftCore использовался для
+создания Независимого результата. Частное изменение само по себе не даёт права
+на Распространение Изменённой версии Платформы. Раздел 4 регулирует
+Распространение; разделы 5 и 6 регулируют зарезервированные виды деятельности
+и услуги.
+
+4. Распространение
+
+4.1. Официальные неизменённые версии
+
+Вы можете бесплатно распространять Официальную неизменённую версию без
+отдельного письменного разрешения. Вы должны предоставлять полное подлинное и
+неизменённое содержимое официальной версии и сохранять точный исходный
+идентификатор версии и сведения о происхождении, настоящую Лицензию, все
+применимые уведомления об авторских правах и атрибуции, а также все необходимые
+лицензии и уведомления третьих лиц. Вы не обязаны использовать веб-сайт
+Лицензиара или конкретную службу размещения. Вы не должны взимать плату за копию
+Платформы, лицензию на Платформу или доступ к загрузке.
+
+Вы можете передать официальный дистрибутивный пакет в исходном виде или
+переупаковать неизменённые официальные программные файлы в другой формат архива.
+Разрешение не зависит от исходного формата ZIP/TAR, метаданных сжатия, имени
+загружаемого файла, службы хранения, канала передачи или получения либо проверки
+определённого хеша SHA-256. При переупаковке фактическое содержимое Платформы,
+правовые уведомления и сведения о происхождении должны оставаться неизменёнными.
+Само по себе создание стороннего архива не означает, что он опубликован или
+одобрен Лицензиаром; Вы не должны представлять его таким образом либо выдавать
+изменённый, пересобранный или самостоятельно собранный дистрибутив за официальную
+или неизменённую версию. Более ранняя подлинная официальная версия может
+распространяться на применимых к ней условиях лицензии, если иное правомерное
+ограничение не применяется.
+
+4.2. Проверка
+
+Получатель или распространитель может использовать опубликованные идентификатор
+версии, хеши SHA-256 и иные технические сведения как необязательные доказательства
+целостности и подлинности. Это не техническая процедура, требуемая для любого
+правомерного использования. Идентификатор версии сам по себе не устанавливает
+подлинность. Различие хешей архивов само по себе не устанавливает, что содержимое
+версии было изменено, поскольку формат архива и метаданные сжатия могут различаться
+при неизменённом содержимом. Отсутствие или невозможность такой проверки не отменяет
+разрешение, но и не заменяет требование фактически сохранять подлинное неизменённое
+содержимое и происхождение.
+
+4.3. Изменённые версии Платформы
+
+Без предварительного письменного разрешения по разделу 9 Вы не должны
+распространять, публиковать или иным образом предоставлять Изменённую версию
+Платформы третьим лицам, за плату или бесплатно. Это ограничение охватывает
+изменённый исходный или двоичный код, новые или пересобранные исполняемые файлы,
+изменённые установщики, заменённые компоненты, изменение бренда и самостоятельно
+собранные дистрибутивы, содержащие охраняемые материалы CraftCore; оно не
+ограничивает переупаковку, разрешённую разделом 4.1. Вы сохраняете права, которыми
+самостоятельно обладаете на Ваши собственные изменения, однако эти права не дают
+разрешения распространять охраняемые материалы CraftCore. Ясно обозначайте частные
+изменения, когда это необходимо для точного внутреннего учёта происхождения, и не
+приписывайте их Лицензиару. Настоящая Лицензия не устанавливает общей обязанности
+раскрывать исходный код частных изменений.
+
+4.4. Публичные репозитории и форки GitHub
+
+Если Лицензиар делает исходный код CraftCore доступным в публичном репозитории
+GitHub, Вы можете просматривать его и осуществлять разрешения, фактически
+предоставленные Лицензиаром в соответствии с применимыми Условиями
+предоставления услуг GitHub, включая лицензию другим пользователям, описанную в
+разделе D.5, в том объёме и в течение того срока, в которых эти условия их
+предоставляют. Настоящая Лицензия не отзывает и не сужает это отдельное
+разрешение. Деятельность в пределах такого разрешения, включая функциональность
+форков, размещаемых GitHub, не запрещается настоящей Лицензией. Передача права
+собственности не происходит, и форк сам по себе не даёт права продавать
+Платформу, эксплуатировать Публичную размещаемую платформенную услугу или
+самостоятельно распространять Изменённую версию Платформы за пределами объёма
+применимого разрешения GitHub. Настоящая Лицензия не гарантирует, что GitHub
+будет предоставлять какую-либо конкретную функцию репозитория или форка, а
+также что публичный контент можно сделать закрытым посредством формулировок
+лицензии.
+
+4.5. Материалы третьих лиц
+
+Этот раздел не ограничивает Распространение, изменение или иные права, отдельно
+предоставленные применимой лицензией третьих лиц. Раздел 8 регулирует эту
+границу.
+
+5. Виды деятельности, требующие предварительного письменного разрешения
+
+Без предварительного письменного разрешения Лицензиара по разделу 9 Вы не
+вправе:
+(a) продавать, сдавать в аренду или прокат копии Платформы, продавать лицензии
+    на Платформу или выдавать сублицензии на неё либо иным образом
+    распространять оригинальные или изменённые копии Платформы за денежное или
+    иное встречное предоставление;
+(b) распространять Изменённую версию Платформы, включая производную Платформу
+    или Платформу под другим брендом, как указано в разделе 4.3;
+(c) предоставлять Публичную размещаемую платформенную услугу за плату или
+    бесплатно; или
+(d) представлять CraftCore или Изменённую версию Платформы как Вашу собственную
+    оригинальную платформу, удалять необходимые уведомления об авторских правах
+    или происхождении CraftCore либо изменять бренд способом, который ложно
+    указывает на происхождение CraftCore или скрывает его.
+
+Бесплатное Распространение Официальной неизменённой версии по-прежнему
+регулируется разделом 4.1 и не запрещается пунктом (a). Плата за подлинные
+услуги, разрешённые разделом 6, не является встречным предоставлением за копию
+Платформы или лицензию.
+
+Внутренняя установка организации, используемая её уполномоченным персоналом, не
+является Публичной размещаемой платформенной услугой. Подрядчик, обслуживающий
+такую установку по разделу 6, не считается эксплуатирующим Публичную
+размещаемую платформенную услугу только в силу предоставления этих услуг.
+Отдельное аффилированное юридическое лицо не приобретает автоматически права на
+внутреннее использование, публичное размещение или распространение только в
+силу аффилированности; его деятельность требует применимого предоставления прав
+и соблюдения настоящей Лицензии. Размещение или предоставление Независимого
+результата не становится Публичной размещаемой платформенной услугой только
+потому, что при его создании использовался CraftCore.
+
+6. Установка, интеграция, консалтинг и поддержка
+
+Вы можете взимать плату за подлинные услуги установки, настройки, интеграции,
+миграции, разработки, консалтинга, обучения, обслуживания и технической
+поддержки в связи с использованием, иным образом разрешённым настоящей
+Лицензией, включая авторизованную внутреннюю установку CraftCore клиента.
+Клиент может предоставить подрядчику Официальную неизменённую версию и доступ к
+своей внутренней установке исключительно в объёме, необходимом для этих услуг.
+Подрядчик может выполнять запрошенные услуги, но не приобретает самостоятельного
+права использовать, распространять, продавать, выпускать под другим брендом или
+размещать Платформу для других лиц.
+
+Описание услуги, наименование в счёте или объединение в пакет не дают права на
+деятельность, зарезервированную разделом 5. Плата, которая по существу
+является платой за приобретение копии Платформы или лицензии, остаётся
+ограниченной, а публичный экземпляр, эксплуатируемый интегратором, остаётся
+Публичной размещаемой платформенной услугой. Эти разрешения не дают права на
+публичный CraftCore SaaS или Распространение Изменённой версии Платформы.
+
+7. Независимые результаты и права собственности
+
+Лицензиар не приобретает права собственности на Независимые результаты,
+самостоятельно созданные изменения или иные созданные Вами произведения только
+потому, что CraftCore использовался или изменялся. В пределах принадлежащих Вам
+прав Вы можете выбирать условия для них, а также использовать, распространять
+или продавать их без роялти CraftCore.
+
+Название произведения Независимым результатом не предоставляет прав на
+охраняемые компоненты CraftCore или материалы третьих лиц, включённые в него.
+Эти компоненты и материалы по-прежнему регулируются применимыми лицензиями и не
+могут распространяться только на основании разрешения в отношении Независимого
+результата. Ничто в настоящей Лицензии не гарантирует, что результат является
+охраноспособным, не нарушает права или свободен от условий провайдеров или прав
+третьих лиц.
+
+8. Права третьих лиц
+
+Зависимости, включённый или созданный исходный код третьих лиц и другие отдельно
+лицензированные материалы по-прежнему регулируются их собственными лицензиями.
+См. THIRD_PARTY_NOTICES.md и прилагаемые тексты лицензий и уведомлений третьих
+лиц. В отношении этих материалов применимые лицензии третьих лиц имеют приоритет
+над противоречащими условиями настоящей Лицензии.
+
+Настоящая Лицензия не заявляет права собственности на отдельно лицензированные
+материалы третьих лиц, не заменяет их, не выдаёт на них новую лицензию и не
+ограничивает их, а также не отменяет права, предоставленные их лицензиаром,
+включая правомерные использование, изменение, замену и распространение. Она не
+отменяет императивные обязанности или разрешения по LGPL, MPL, Apache или другой
+применимой лицензии. Если применимая лицензия предоставляет права заменять
+библиотеку, использовать альтернативную реализацию или интерфейс либо
+декомпилировать для отладки изменений такой библиотеки, настоящая Лицензия не
+ограничивает эти права. Вы должны соблюдать применимые требования об
+уведомлениях, исходном коде, повторном связывании и другие обязанности по
+лицензиям третьих лиц для распространяемых Вами материалов. Неполный перечень
+уведомлений не может устранить права или обязанности третьих лиц.
+
+9. Письменное разрешение и контакт
+
+Деятельность, зарезервированная настоящей Лицензией, требует отдельного
+предварительного письменного разрешения Лицензиара, в котором указываются
+уполномоченное лицо, деятельность и объём разрешения, а также любые применимые
+срок или условия. Письменное разрешение может быть предоставлено в подписанном
+документе или проверяемом электронном сообщении от Лицензиара. Оно действует
+только в прямо указанном объёме и не передаёт право собственности. Молчание,
+техническая доступность, публикация исходного кода, функция форка GitHub, оплата
+услуг или направленный Лицензиару запрос не являются разрешением.
+
+Публичный контакт по вопросам лицензирования и для получения предварительного
+письменного разрешения: dolgih.d.o@outlook.com.
+
+Лицензия на товарные знаки не предоставляется, за исключением правдивого
+указания происхождения и точных заявлений о совместимости, изменении или
+Независимом результате. Регистрация товарного знака не заявляется.
+
+10. Гарантии и ответственность
+
+В максимальном объёме, разрешённом применимым правом, Платформа предоставляется
+«КАК ЕСТЬ», без гарантий товарной пригодности, пригодности для определённой
+цели, ненарушения прав, бесперебойной работы, безошибочной работы или
+пригодности результатов. Настоящая Лицензия не создаёт обязательств по
+поддержке, обновлениям или совместимости.
+
+В максимальном объёме, разрешённом применимым правом, Лицензиар не несёт
+ответственности за убытки, упущенную выгоду, потерю данных, перерыв в
+предпринимательской деятельности или иной ущерб, возникающие вследствие
+использования Платформы или невозможности её использования. Ничто в настоящей
+Лицензии не исключает и не ограничивает ответственность, права потребителей или
+другие права, если такое исключение или ограничение запрещено императивными
+нормами права. В частности, заранее согласованное исключение или ограничение
+ответственности за умышленное нарушение обязательства не применяется, если оно
+недействительно по применимому праву Российской Федерации.
+
+11. Нарушение, прекращение и устранение нарушения
+
+Использование за пределами предоставленных разрешений не является
+авторизованным. В объёме, разрешённом применимым правом, Лицензиар может
+прекратить действие настоящей Лицензии в отношении Вас путём письменного
+уведомления с указанием существенного нарушения. При получении уведомления Вы
+должны немедленно прекратить указанную в нём запрещённую деятельность. Если
+существенное нарушение может быть устранено, уведомление должно предоставлять
+14 календарных дней после получения для устранения нарушения и его устранимых
+последствий; прекращение вступает в силу, только если они не были устранены в
+этот срок. Срок на устранение не разрешает продолжать несанкционированные
+перепродажу, распространение, публичную услугу CraftCore SaaS или иную
+запрещённую деятельность. Если нарушение не может быть устранено, прекращение
+вступает в силу при получении уведомления. Лицензиар может письменно
+подтвердить, что устранённое или иным образом урегулированное нарушение не
+приводит к прекращению. Этот раздел не устанавливает неустойку, а его условия
+об устранении нарушения или прекращении не ограничивают императивные нормы
+права или уже возникшие требования.
+
+После прекращения Вы должны прекратить деятельность, требующую настоящей
+Лицензии, и прекратить использование оставшихся копий, за исключением случаев,
+разрешённых применимым правом или отдельной лицензией. Прекращение не передаёт
+и не прекращает права на Независимые результаты или самостоятельно созданные
+изменения, не влияет на независимые лицензии третьих лиц и не прекращает права
+получателей, которые продолжают соблюдать применимые к ним условия. Устранение
+нарушения не делает ретроактивно правомерным акт, нарушавший права.
+
+12. Применимое право, территория и стабильность версий
+
+Настоящая Лицензия регулируется правом Российской Федерации с учётом
+императивных норм, которые не могут быть правомерно исключены, включая
+применимые нормы о защите прав потребителей и нормы международного частного
+права. Территория действия лицензии — весь мир. Этот выбор не гарантирует, что
+право Российской Федерации будет регулировать каждый вопрос для каждого
+иностранного пользователя, и не исключает императивные нормы права или
+юрисдикцию в других странах. Юрисдикция определяется применимым процессуальным
+правом; исключительная иностранная подсудность не выбирается.
+
+Последующие изменения лицензии не заменяют ретроактивно условия, на которых Вам
+была выпущена более ранняя версия. Новые версии могут предлагаться на других
+условиях. Отдельное письменное соглашение регулирует только прямо охваченный им
+объём.
+
+13. Язык и толкование
+
+Русский и английский тексты настоящей Лицензии имеют равную юридическую силу.
+Ни один язык не имеет автоматического приоритета. При любом расхождении
+соответствующее положение должно толковаться исходя из общего смысла обоих
+текстов, прямо выраженных разрешений и ограничений и применимого права
+Российской Федерации. Императивные нормы права и любые юридически необходимые
+перевод или толкование имеют приоритет в применимых случаях.
+
+LICENSING.md и другие разъяснительные документы не изменяют настоящую Лицензию.
+Если положение не может правомерно действовать, оно применяется только в
+допустимом объёме; это не создаёт разрешение, для которого иным образом
+требуется письменное разрешение, и не изменяет лицензию третьих лиц. Заголовки
+и примеры помогают толкованию, но не сужают прямо предоставленное разрешение
+или запрет.
+
+ENGLISH TEXT / АНГЛИЙСКИЙ ТЕКСТ
+
+Copyright holder: Dolgikh Dmitrii / Долгих Дмитрий Олегович.
+This identification does not claim ownership of third-party materials or of
+another person's independently authored modifications or other works.
+
+1. Scope and definitions
+
+The "Licensor" is the copyright holder identified above, solely to the extent
+of rights that the Licensor owns or is authorized to license. "You" means the
+individual or organization exercising rights under this License.
+
+"CraftCore Community Edition", "CraftCore" or the "Platform" means the source
+code, object code, binaries, documentation, templates and assets expressly
+released by the Licensor as CraftCore Community Edition under this License,
+including protected CraftCore material retained in a Modified Platform Version.
+The unpublished full/private CraftCore platform and its additional components
+are outside this License. Community Edition distribution creates no obligation
+to disclose, license or release them.
+
+An "Official Unmodified Version" is the complete, authentic contents of a
+CraftCore Community Edition version officially published by the Licensor or
+expressly authorized by the Licensor for release. The original protected
+CraftCore program components and source code must remain unchanged, and this
+License, all applicable copyright, attribution and origin notices, and all
+required third-party licenses and notices must be preserved. The accurate
+original version identifier and origin information must be preserved so that
+the version remains distinguishable from a modified or independently assembled
+platform version. A version identifier alone does not establish authenticity;
+a modified package bearing an official version number does not become an
+Official Unmodified Version. An official distribution package is a package
+actually published by the Licensor; a third party's repackaging of unchanged
+official contents does not itself mean that the new archive was published or
+endorsed by the Licensor. Modification, removal or substitution of protected
+contents, rebranding, or an altered or new installer or executable does not
+produce an Official Unmodified Version.
+
+A "Modified Platform Version" is a copy or adaptation of the Platform in which
+protected CraftCore material has been modified, translated, rebranded or
+combined into another platform distribution. It does not include an Independent
+Output, an Official Unmodified Version, or separately licensed third-party
+material by itself. Repackaging unchanged official contents as permitted by
+section 4.1 does not, solely by itself, create a Modified Platform Version.
+Configuration and operational data created by installing or running the
+Platform are not, solely by themselves, a Modified Platform Version.
+
+An "Independent Output" is an independently developed application, website,
+bot, document, script, package or other work created by using CraftCore as a
+tool, rather than a copy or adaptation of protected CraftCore platform
+material. Use of CraftCore in development alone does not make an output a
+derivative of CraftCore. Incorporating protected CraftCore or third-party
+material into a work must be assessed separately.
+
+A "Public Hosted Platform Service" means providing access to CraftCore itself,
+or to a Modified Platform Version, so that third parties can use its
+development-console, workflow or equivalent platform capabilities as a hosted
+or managed service. It does not include an organization's internal installation
+used by its authorized personnel, a contractor's access solely under section 6,
+or delivery or hosting of an Independent Output.
+
+"Distribution" means selling, renting, leasing, sublicensing, transferring,
+publishing, uploading, sharing or otherwise making a copy of the Platform, in
+source or object/binary form, available to a third party, whether for payment
+or free of charge. It does not include reproduction solely for Your own
+permitted use, internal copies and access for an organization's authorized
+personnel, backup, migration or maintenance, a contractor's possession solely
+under section 6, or activity within a separate GitHub permission preserved by
+section 4.4.
+
+2. Acceptance, grant, territory and duration
+
+For a copy released under an adopted version of this License, the complete
+bilingual text and the exact version identifier of this License must be
+available to You before acceptance. By installing, running, reproducing,
+modifying, distributing or otherwise using that copy in a manner requiring the
+Licensor's permission, after having the opportunity to read these terms, You
+accept this License. Merely reading the terms is not acceptance. An installation
+process may additionally provide express acceptance through a graphical
+interface, an interactive command-line interface or an expressly authorized
+non-interactive mechanism. No particular technical method, including a checkbox,
+is the exclusive means of acceptance, and repeated acceptance on each start is
+not required. If You act for an organization, You represent that You have
+authority to bind it. An artificial intelligence agent does not independently
+possess legal authority to accept terms on behalf of a user or organization;
+such acceptance must be expressly authorized by the relevant user or
+organization. If You do not accept, do not exercise rights offered by this
+License. Rights available independently under applicable law, GitHub terms or
+a third-party license are unaffected.
+
+Subject to these terms, the Licensor grants You a non-exclusive, worldwide,
+royalty-free license, for the duration of the applicable exclusive rights
+unless terminated under section 11, to perform only the activities expressly
+permitted below. No fee or royalty is payable to the Licensor for those
+activities. No ownership of the Platform is transferred. Rights not expressly
+granted are reserved by the Licensor, subject to rights that cannot lawfully
+be excluded and separate permissions identified in this License.
+
+3. Permitted use and private modifications
+
+You may, free of charge:
+(a) download an Official Unmodified Version from the Licensor or another
+    lawful source, reproduce it as necessary for permitted use, install and
+    run it, and create backup copies;
+(b) use it for personal, educational, research, internal organizational and
+    internal commercial purposes, including production use and commercial
+    software development, without an organization-size limit;
+(c) inspect and study its publicly released source, modify it for Your own
+    permitted use, maintain internal customized installations, and perform
+    reasonable adaptation, migration and maintenance;
+(d) self-host it for Your personal use or the internal activities of Your
+    organization, including paying for infrastructure that You control; and
+(e) use it to develop commercial software and deliver commercial services,
+    and create, distribute, sell and license Independent Outputs.
+
+No CraftCore royalty is charged merely because CraftCore was used to create
+an Independent Output. Private modification does not itself authorize
+Distribution of a Modified Platform Version. Section 4 governs Distribution;
+sections 5 and 6 govern reserved activities and services.
+
+4. Redistribution
+
+4.1 Official Unmodified Versions. You may distribute an Official Unmodified
+Version free of charge, without separate written authorization. You must provide
+the complete, authentic and unchanged contents of the official version and
+preserve the accurate original version identifier and origin information, this
+License, all applicable copyright and attribution notices, and all required
+third-party licenses and notices. You need not use the Licensor's website or a
+particular hosting service. You must not charge for the Platform copy, a Platform
+license or access to the download.
+
+You may transfer the official distribution package in its original form or
+repackage unchanged official program files into another archive format. This
+permission does not depend on the original ZIP/TAR format, compression metadata,
+download filename, storage provider, transmission channel, or obtaining or
+checking a particular SHA-256 hash. When repackaging, the actual Platform
+contents, legal notices and provenance must remain unchanged. Creating a
+third-party archive does not itself mean that it was published or endorsed by
+the Licensor; You must not represent it in that way or present a modified,
+rebuilt or independently assembled distribution as an official or unmodified
+version. An earlier authentic official version may be distributed under the
+license terms applicable to that version unless another lawful restriction
+applies.
+
+4.2 Verification. A recipient or redistributor may use published version
+identifiers, SHA-256 hashes and other technical information as optional evidence
+of integrity and authenticity. This is not a technical procedure required for all
+lawful use. A version identifier alone does not establish authenticity. A
+difference between archive hashes does not itself establish that the version
+contents were modified, because archive formats and compression metadata may
+differ while the contents remain unchanged. The absence or impossibility of such
+verification does not cancel the permission, but does not replace the requirement
+actually to preserve authentic unchanged contents and provenance.
+
+4.3 Modified Platform Versions. Without prior written authorization under
+section 9, You must not distribute, publish or otherwise provide a Modified
+Platform Version to third parties, whether paid or free. This restriction covers
+modified source or binary code, new or rebuilt executables, altered installers,
+substituted components, rebranding and independently assembled distributions
+containing protected CraftCore material; it does not restrict repackaging
+permitted by section 4.1. You retain rights You independently hold in Your own
+modifications, but those rights do not grant permission to distribute protected
+CraftCore material. Clearly identify private modifications when required for
+accurate internal provenance and do not attribute them to the Licensor. No
+general source-disclosure obligation for private modifications is imposed by
+this License.
+
+4.4 GitHub public repositories and forks. If the Licensor makes CraftCore
+source available in a public GitHub repository, You may view it and exercise
+the permissions actually granted by the Licensor under the applicable GitHub
+Terms of Service, including the license to other users described in Section
+D.5, to the extent and for the duration that those terms grant them. This
+License does not revoke or narrow that separate permission. Activity within
+that permission, including GitHub-hosted fork functionality, is not prohibited
+by this License. No ownership transfer occurs, and a fork does not itself
+grant a right to sell the Platform, operate a Public Hosted Platform Service,
+or independently distribute a Modified Platform Version outside the scope of
+the applicable GitHub permission. This License does not guarantee that GitHub
+will provide any particular repository or fork feature or that public content
+can be made private through license wording.
+
+4.5 Third-party material. This section does not limit Distribution, modification
+or other rights separately granted by an applicable third-party license.
+Section 8 governs that boundary.
+
+5. Activities requiring prior written authorization
+
+Without prior written authorization from the Licensor under section 9, You may
+not:
+(a) sell, rent or lease Platform copies, sell or sublicense licenses to the
+    Platform, or otherwise distribute original or modified Platform copies for
+    monetary or other consideration;
+(b) distribute a Modified Platform Version, including a derived or rebranded
+    Platform, as stated in section 4.3;
+(c) provide a Public Hosted Platform Service, whether paid or free; or
+(d) present CraftCore or a Modified Platform Version as Your own original
+    platform, remove required CraftCore copyright or origin attribution, or
+    rebrand it in a way that falsely states or conceals its CraftCore origin.
+
+Free Distribution of an Official Unmodified Version remains governed by
+section 4.1 and is not prohibited by paragraph (a). A genuine service fee
+permitted by section 6 is not consideration for a Platform copy or license.
+
+An internal organizational installation used by its authorized personnel is
+not a Public Hosted Platform Service. A contractor maintaining that
+installation under section 6 is not, solely by providing those services,
+operating a Public Hosted Platform Service. A separate affiliated legal entity
+does not automatically acquire internal-use, public-hosting or redistribution
+rights merely through affiliation; its activities require an applicable grant
+and compliance with this License. Hosting or delivering an Independent Output
+does not become a Public Hosted Platform Service merely because CraftCore was
+used to create it.
+
+6. Installation, integration, consulting and support
+
+You may charge for genuine installation, configuration, integration,
+migration, development, consulting, training, maintenance and technical
+support services relating to use otherwise permitted by this License,
+including a customer's authorized internal CraftCore installation. A customer
+may provide a contractor with an Official Unmodified Version and access to its
+internal installation solely as necessary for those services. The contractor
+may perform the requested services but acquires no independent right to use,
+distribute, sell, rebrand or host the Platform for others.
+
+A service description, invoice label or bundle does not authorize an activity
+reserved by section 5. A charge that in substance purchases a Platform copy or
+license remains restricted, and an integrator-operated public instance remains
+a Public Hosted Platform Service. These permissions do not authorize public
+CraftCore SaaS or Distribution of a Modified Platform Version.
+
+7. Independent Outputs and ownership
+
+The Licensor acquires no ownership of Independent Outputs, independently
+authored modifications or other works You create merely because CraftCore was
+used or modified. To the extent You hold rights in them, You may choose their
+terms and use, distribute or sell them without a CraftCore royalty.
+
+Calling a work an Independent Output does not grant rights in protected
+CraftCore components or third-party materials incorporated into it. Those
+components and materials remain governed by their applicable licenses and
+cannot be distributed under the Independent Output permission alone. Nothing
+in this License guarantees that an output is copyrightable, non-infringing or
+free from provider terms or third-party rights.
+
+8. Third-party rights
+
+Dependencies, included or generated third-party source, and other separately
+licensed materials remain governed by their own licenses. See
+THIRD_PARTY_NOTICES.md and the accompanying third-party license and notice
+texts. For those materials, their applicable third-party licenses take
+precedence over conflicting terms of this License.
+
+This License does not claim ownership of, replace, relicense or restrict
+separately licensed third-party material, or cancel rights granted by its
+licensor, including lawful use, modification, replacement and redistribution.
+It does not override mandatory obligations or permissions under LGPL, MPL,
+Apache or another applicable license. Where an applicable license grants
+rights to replace a library, use an alternative implementation or interface,
+or reverse engineer for debugging modifications to that library, this License
+does not restrict those rights. You must comply with applicable notice,
+source, relinking and other third-party obligations for materials You
+distribute. An incomplete notice inventory cannot remove third-party rights
+or obligations.
+
+9. Written authorization and contact
+
+An activity reserved by this License requires a separate prior written
+authorization from the Licensor that identifies the authorized person,
+activity and scope, and any applicable duration or conditions. Written
+authorization may be provided in a signed document or a verifiable electronic
+communication from the Licensor. It applies only within its express scope and
+does not transfer ownership. Silence, technical availability, publication of
+source, a GitHub fork feature, payment for services or a request sent to the
+Licensor is not authorization.
+
+Public licensing and written-authorization contact: dolgih.d.o@outlook.com.
+
+No trademark license is granted beyond truthful identification of origin and
+accurate statements about compatibility, modification or an Independent
+Output. No trademark registration is asserted.
+
+10. Warranty and liability
+
+To the maximum extent permitted by applicable law, the Platform is provided
+"AS IS", without warranties of merchantability, fitness for a particular
+purpose, non-infringement, uninterrupted operation, error-free operation or
+suitability of outputs. This License creates no support, update or
+compatibility undertaking.
+
+To the maximum extent permitted by applicable law, the Licensor is not liable
+for losses, lost profits, loss of data, business interruption or other damage
+arising from use of or inability to use the Platform. Nothing in this License
+excludes or limits liability, consumer rights or other rights where such
+exclusion or limitation is prohibited by mandatory law. In particular, no
+advance exclusion or limitation of liability for intentional breach of an
+obligation applies where it is void under applicable Russian law.
+
+11. Breach, termination and cure
+
+Use outside the granted permissions is not authorized. To the extent permitted
+by applicable law, the Licensor may terminate this License as to You by written
+notice identifying a material breach. Upon receipt of the notice, You must
+immediately cease the prohibited activity identified in it. If the material
+breach is curable, the notice must allow 14 calendar days after receipt to cure
+the breach and its remediable consequences; termination takes effect only if the
+breach and its remediable consequences have not been cured within that period.
+The cure period does not permit continued unauthorized resale, distribution,
+public CraftCore SaaS or other prohibited conduct. If the breach cannot be cured,
+termination takes effect upon receipt of the notice. The Licensor may confirm in
+writing that a cured or otherwise resolved breach does not result in termination.
+No penalty is imposed by this section, and no cure or termination term limits
+mandatory law or accrued claims.
+
+Upon termination, You must stop activities that require this License and cease
+using remaining copies except to the extent applicable law or a separate
+license permits otherwise. Termination does not transfer or extinguish rights
+in Independent Outputs or independently authored modifications, affect
+independent third-party licenses, or terminate rights of recipients who remain
+in compliance with their applicable terms. Curing a breach does not
+retroactively authorize an infringing act.
+
+12. Governing law, territory and version stability
+
+This License is governed by the law of the Russian Federation, subject to
+mandatory rules that cannot lawfully be excluded, including applicable
+consumer-protection and private-international-law rules. The licensed territory
+is worldwide. This choice does not guarantee that Russian law will govern every
+issue for every foreign user or exclude mandatory law or jurisdiction elsewhere.
+Jurisdiction is determined by applicable procedural law; no exclusive foreign
+forum is selected.
+
+Later license changes do not retroactively replace the terms under which an
+earlier version was released to You. New versions may be offered on different
+terms. A separate written agreement governs only the scope it expressly covers.
+
+13. Language and interpretation
+
+The Russian and English texts of this License are equally authoritative.
+Neither language automatically prevails. Any discrepancy must be interpreted
+through the common meaning of both texts, the express permissions and
+restrictions, and the applicable law of the Russian Federation. Mandatory law
+and any legally required translation or interpretation prevail where
+applicable.
+
+LICENSING.md and other explanatory documents do not amend this License. If a
+provision cannot lawfully operate, it applies only to the permissible extent;
+this does not create a permission otherwise requiring written authorization or
+rewrite a third-party license. Headings and examples aid interpretation but do
+not narrow an express grant or prohibition.

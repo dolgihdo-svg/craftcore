@@ -1,0 +1,16 @@
+[Unit]
+Description=CraftCore owned PostgreSQL readiness
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/opt/craftcore/current
+ExecStart=/usr/bin/python3 -B /opt/craftcore/current/scripts/postgres/provision.py --directory /etc/craftcore/postgres --instance @INSTANCE@ --profile installation --port @PORT@ up
+RemainAfterExit=yes
+TimeoutStartSec=150
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

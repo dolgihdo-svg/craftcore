@@ -1,0 +1,13 @@
+{
+  "name": "ai-platform-codex-acp-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node index.mjs"
+  },
+  "dependencies": {
+    "@agentclientprotocol/codex-acp": "1.1.2",
+    "@agentclientprotocol/sdk": "1.2.1"
+  }
+}

@@ -1,0 +1,8 @@
+#!/usr/bin/env -S python3 -B
+"""Stdlib bootstrap, usable before either application venv exists."""
+import sys
+from pathlib import Path
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from craftcore_cli.cli import main
+raise SystemExit(main())

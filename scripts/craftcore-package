@@ -1,0 +1,68 @@
+#!/usr/bin/env -S python3 -I -B
+"""Trusted package launcher verifies every input before importing the executor."""
+import hashlib,json,os,stat,sys
+from pathlib import Path,PurePosixPath
+sys.dont_write_bytecode=True
+
+def unique(rows):
+    result={}
+    for k,v in rows:
+        if k in result:raise ValueError('duplicate key')
+        result[k]=v
+    return result
+
+def main():
+    root=Path(__file__).resolve().parent
+    checking = sys.argv[1:2] == ['verify']
+    owner_ids = {0, os.geteuid()} if checking else {0}
+    def owned(info):
+        return info.st_uid in owner_ids and (checking or info.st_gid == 0)
+    for directory in (root, *root.parents):
+        owner = directory.lstat()
+        if (not stat.S_ISDIR(owner.st_mode) or not owned(owner)
+                or (owner.st_mode & 0o022 and (directory == root or not owner.st_mode & stat.S_ISVTX))):
+            raise ValueError('unsafe package root')
+    path=root/'manifest.json'
+    meta = path.lstat()
+    if not stat.S_ISREG(meta.st_mode) or not owned(meta) or meta.st_mode & 0o022 or meta.st_nlink != 1:
+        raise ValueError('unsafe manifest')
+    if meta.st_size>4*1024*1024:raise ValueError('manifest limit')
+    raw=path.read_bytes();m=json.loads(raw,object_pairs_hook=unique)
+    legacy = m['format'] == 'craftcore-package-v1'
+    if (m['format'] not in ('craftcore-package-v1', 'craftcore-package-v2')
+            or m['kind'] not in (('development',) if legacy else ('development', 'release'))
+            or not 1 <= len(m['files']) <= 8192):
+        raise ValueError('package format')
+    actual=set();total=0
+    seen=0
+    for p in root.rglob('*'):
+        seen += 1
+        if seen > 16384:
+            raise ValueError('package entry limit')
+        s=p.lstat()
+        if not owned(s) or s.st_mode&0o022 or stat.S_ISLNK(s.st_mode):raise ValueError('unsafe package ownership')
+        if stat.S_ISDIR(s.st_mode):continue
+        if not stat.S_ISREG(s.st_mode) or s.st_nlink!=1:raise ValueError('special package input')
+        rel=p.relative_to(root).as_posix();actual.add(rel)
+        if rel=='manifest.json':continue
+        record=m['files'].get(rel)
+        if not record or s.st_size!=record['size'] or legacy and s.st_size>512*1024*1024 or stat.S_IMODE(s.st_mode)!=record['mode']:
+            raise ValueError('package member contract')
+        h=hashlib.sha256()
+        with p.open('rb') as f:
+            for block in iter(lambda:f.read(1024*1024),b''):h.update(block)
+        if h.hexdigest()!=record['sha256']:raise ValueError('package integrity')
+        total+=s.st_size
+        if legacy and total>600*1024*1024:raise ValueError('package total limit')
+    if actual!=set(m['files'])|{'manifest.json'}:raise ValueError('package closure')
+    for name in m['files']:
+        p=PurePosixPath(name)
+        if p.is_absolute() or p.as_posix()!=name or '..' in p.parts or '\\' in name:raise ValueError('package path')
+    sys.path.insert(0,str(root/'executor/scripts'))
+    from craftcore_cli.package import main as execute
+    return execute(root,m)
+
+try:raise SystemExit(main())
+except (OSError,ValueError,KeyError,TypeError):
+    print('CraftCore package integrity or format failed; nothing executed.',file=sys.stderr)
+    raise SystemExit(1)
